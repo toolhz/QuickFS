@@ -1,0 +1,22 @@
+[server]
+host = "0.0.0.0"
+port = 8080
+
+[database]
+path = "./data/quickfs.db"
+max_open_conns = 5
+max_idle_conns = 2
+conn_max_lifetime = "1h"
+
+[share]
+dir = "./share"
+
+[log]
+level = "info"
+output_path = "./logs"
+encoder = "json"
+caller = true
+max_size = 100
+max_age = 7
+max_backups = 7
+compress = true
