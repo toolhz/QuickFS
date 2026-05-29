@@ -29,8 +29,8 @@ func NewAppError(httpStatus int, businessCode int, message string) *AppError {
 }
 
 var (
-	ErrBadRequest      = NewAppError(400, 1001, "Bad request")
-	ErrNotFound        = NewAppError(404, 1002, "Resource not found")
-	ErrInternalServer  = NewAppError(500, 1003, "Internal server error")
-	ErrDirectoryNotFound = NewAppError(404, 1004, "Directory not found")
+	ErrBadRequest      = NewAppError(400, 1001, "请求错误")
+	ErrNotFound        = NewAppError(404, 1002, "资源不存在")
+	ErrInternalServer  = NewAppError(500, 1003, "服务器内部错误")
+	ErrDirectoryNotFound = NewAppError(404, 1004, "目录不存在")
 )

@@ -25,7 +25,7 @@ var rl *rateLimiter
 func init() {
 	rl = &rateLimiter{
 		visitors: make(map[string]*visitor),
-		limit:    100,
+		limit:    1000, // 提高到1000次/分钟
 		window:   time.Minute,
 	}
 	go rl.cleanup()

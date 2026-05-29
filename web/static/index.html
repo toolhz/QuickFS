@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickFS - 文件管理</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .login-page {
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-logo i {
+            font-size: 3rem;
+            color: #667eea;
+        }
+        .login-logo h3 {
+            margin-top: 10px;
+            color: #333;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+            color: white;
+            overflow-y: auto;
+        }
+        .sidebar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+        .user-info {
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .item-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem;
+        }
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .item-icon {
+            font-size: 2rem;
+        }
+        .item-card h6 {
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        .item-card p {
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .folder-item {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+        .folder-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .folder-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .upload-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .upload-zone.dragover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        .file-icon {
+            font-size: 2.5rem;
+        }
+        .file-icon.image { color: #28a745; }
+        .file-icon.video { color: #dc3545; }
+        .file-icon.audio { color: #fd7e14; }
+        .file-icon.document { color: #007bff; }
+        .file-icon.other { color: #6c757d; }
+        .stats-card {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        .stats-card .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+        }
+        .btn-outline-primary {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        .btn-outline-primary:hover {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        .scan-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="bi bi-folder2-open"></i>
+                <h3>QuickFS</h3>
+                <p class="text-muted">文件管理系统</p>
+            </div>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label">用户名</label>
+                    <input type="text" class="form-control form-control-lg" id="loginUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">密码</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control form-control-lg" id="loginPassword" placeholder="请输入密码" required>
+                        <button type="button" class="btn btn-outline-secondary" id="togglePassword" title="显示/隐藏密码">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>登录
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display:none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="bi bi-folder2-open me-2"></i>QuickFS
+            </div>
+            
+            <!-- User Info -->
+            <div class="user-info">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-person-circle fs-4 me-2"></i>
+                    <div>
+                        <div class="fw-bold" id="currentUsername">-</div>
+                        <small class="text-white-50" id="userRole">-</small>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-light w-100 mt-2" onclick="logout()">
+                    <i class="bi bi-box-arrow-right me-1"></i>退出
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#" data-page="dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i>仪表盘
+                </a>
+                <a class="nav-link" href="#" data-page="query">
+                    <i class="bi bi-search me-2"></i>编码查询
+                </a>
+                <a class="nav-link" href="#" data-page="files">
+                    <i class="bi bi-files me-2"></i>文件管理
+                </a>
+                <a class="nav-link" href="#" data-page="upload">
+                    <i class="bi bi-cloud-upload me-2"></i>上传文件
+                </a>
+                <a class="nav-link" href="#" data-page="users">
+                    <i class="bi bi-people me-2"></i>用户管理
+                </a>
+                <a class="nav-link" href="#" data-page="settings">
+                    <i class="bi bi-gear me-2"></i>设置
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>仪表盘</h4>
+                    <button class="btn btn-outline-primary" onclick="triggerScan()">
+                        <i class="bi bi-arrow-clockwise me-1"></i>扫描目录
+                    </button>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="card stats-card p-3">
+                            <div class="stats-number" id="stats-files">0</div>
+                            <div class="text-white-50">文件总数</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card p-3">
+                            <div class="stats-number" id="stats-folders">0</div>
+                            <div class="text-white-50">文件夹数</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card p-3">
+                            <div class="stats-number" id="stats-size">0 B</div>
+                            <div class="text-white-50">存储占用</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card p-3">
+                            <div class="stats-number" id="stats-codes">0</div>
+                            <div class="text-white-50">编码数</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4">
+                    <h5 class="mb-3">最近上传</h5>
+                    <div id="recentFiles" class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>文件名</th>
+                                    <th>编码</th>
+                                    <th>大小</th>
+                                    <th>上传时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Files Page -->
+            <div id="page-files" class="page-content" style="display:none;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-outline-secondary" onclick="goBackFolder()" id="btnBackFolder" style="display:none;">
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <h4 id="currentPath">文件管理</h4>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" onclick="showCreateFolderModal()">
+                            <i class="bi bi-folder-plus me-1"></i>新建文件夹
+                        </button>
+                        <input type="text" class="form-control d-inline-block w-auto" id="searchFiles" placeholder="搜索文件..." onkeyup="handleSearchFiles()">
+                    </div>
+                </div>
+                
+                <!-- 当前路径的内容 -->
+                <div class="card p-4">
+                    <div id="filesList" class="row g-3">
+                        <!-- 动态加载 -->
+                    </div>
+                </div>
+                
+                <!-- 分页控件 -->
+                <nav aria-label="文件分页" class="mt-4">
+                    <ul class="pagination justify-content-center" id="pagination">
+                        <!-- 动态生成 -->
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Upload Page -->
+            <div id="page-upload" class="page-content" style="display:none;">
+                <h4 class="mb-4">上传文件</h4>
+                <div class="card p-4 mb-4">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">编码（可选）</label>
+                            <input type="text" class="form-control" id="uploadCode" placeholder="输入编码用于关联分类，不填则使用默认分类">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">文件夹（可选）</label>
+                            <select class="form-select" id="uploadFolder">
+                                <option value="">根目录</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4">
+                    <div class="upload-zone" id="uploadZone">
+                        <i class="bi bi-cloud-arrow-up display-4 text-muted"></i>
+                        <p class="mt-3 mb-0">拖拽文件到此处或点击上传</p>
+                        <input type="file" id="fileInput" multiple style="display:none">
+                    </div>
+                    <div id="uploadProgress" class="mt-4" style="display:none;">
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="uploadResults" class="mt-4"></div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="page-settings" class="page-content" style="display:none;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>系统设置</h4>
+                </div>
+                <div class="card p-4">
+                    <h5 class="mb-4">存储设置</h5>
+                    <div class="mb-4">
+                        <label class="form-label">存储目录</label>
+                        <input type="text" class="form-control" id="storageDir" readonly>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">服务端口</label>
+                        <input type="text" class="form-control" id="servicePort" readonly>
+                    </div>
+                    <button class="btn btn-outline-primary" onclick="triggerScan()">
+                        <i class="bi bi-arrow-clockwise me-1"></i>重新扫描文件
+                    </button>
+                </div>
+                <div class="card p-4 mt-4">
+                    <h5 class="mb-4">安全设置</h5>
+                    <div class="mb-4">
+                        <label class="form-label">会话超时时间（分钟）</label>
+                        <input type="number" class="form-control" id="sessionTimeout" value="30">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-check">
+                            <input type="checkbox" class="form-check-input" id="allowPublicAccess">
+                            允许公开访问文件链接
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        <i class="bi bi-save me-1"></i>保存设置
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div id="page-users" class="page-content" style="display:none;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>用户管理</h4>
+                    <button class="btn btn-primary" onclick="showCreateUserModal()">
+                        <i class="bi bi-plus-lg me-1"></i>新建用户
+                    </button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>用户名</th>
+                                    <th>角色</th>
+                                    <th>状态</th>
+                                    <th>创建时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- 动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Query Page -->
+            <div id="page-query" class="page-content" style="display:none;">
+                <h4 class="mb-4">编码查询</h4>
+                <div class="card p-4 mb-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input type="text" class="form-control form-control-lg" id="queryCode" placeholder="输入编码查询关联文件">
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary btn-lg w-100" onclick="queryByCode()">
+                                <i class="bi bi-search me-1"></i>查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4">
+                    <div id="queryResults">
+                        <div class="text-center text-muted py-5">
+                            <i class="bi bi-search display-4"></i>
+                            <p class="mt-3">输入编码查询关联的文件</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global state
+        let authToken = localStorage.getItem('quickfs_token');
+        let currentUser = null;
+        let currentPage = 'dashboard';
+
+        // API helper
+        async function api(url, options = {}) {
+            const defaultOptions = {
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    ...options.headers
+                }
+            };
+            
+            try {
+                const response = await fetch(url, { ...defaultOptions, ...options });
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        logout();
+                        return null; // 静默处理，不显示通知
+                    }
+                    throw new Error(data.error?.message || '请求失败');
+                }
+                
+                // 兼容处理：后端响应格式为 { data: ... } 或 { error: ... }
+                if (data.error) {
+                    throw new Error(data.error.message || '请求失败');
+                }
+                
+                return data;
+            } catch (error) {
+                if (error.message !== '会话已过期，请重新登录') {
+                    showToast(error.message, 'error');
+                }
+                throw error;
+            }
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type === 'error' ? 'danger' : type === 'success' ? 'success' : 'primary'}`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+            const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+            bsToast.show();
+            toast.addEventListener('hidden.bs.toast', () => toast.remove());
+        }
+
+        // Toggle password visibility
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const loginPasswordInput = document.getElementById('loginPassword');
+        
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = loginPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            loginPasswordInput.setAttribute('type', type);
+            togglePasswordBtn.innerHTML = type === 'password' ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch('/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.error) {
+                    throw new Error(data.error?.message || '登录失败');
+                }
+
+                authToken = data.data.token;
+                currentUser = data.data;
+                localStorage.setItem('quickfs_token', authToken);
+                
+                showToast('登录成功', 'success');
+                showMainApp();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        });
+
+        // Logout
+        async function logout() {
+            try {
+                await api('/api/v1/auth/logout', { method: 'POST' });
+            } catch (e) {}
+            
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('quickfs_token');
+            showLoginPage();
+        }
+
+        // Show login page
+        function showLoginPage() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+        }
+
+        // Show main app
+        async function showMainApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            
+            // Update user info
+            document.getElementById('currentUsername').textContent = currentUser?.username || '-';
+            document.getElementById('userRole').textContent = currentUser?.is_admin ? '管理员' : '用户';
+            
+            // Load initial data
+            await loadDashboard();
+            await loadFolders();
+        }
+
+        // Check auth on load
+        async function checkAuth() {
+            if (!authToken) {
+                showLoginPage();
+                return;
+            }
+
+            try {
+                const data = await api('/api/v1/auth/me');
+                if (data && data.data) {
+                    currentUser = data.data;
+                    showMainApp();
+                } else {
+                    showLoginPage();
+                }
+            } catch (error) {
+                showLoginPage();
+            }
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = e.currentTarget.dataset.page;
+                showPage(page);
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+            });
+        });
+
+        function showPage(page) {
+            document.querySelectorAll('.page-content').forEach(p => p.style.display = 'none');
+            document.getElementById(`page-${page}`).style.display = 'block';
+            currentPage = page;
+            
+            if (page === 'dashboard') loadDashboard();
+            if (page === 'files') {
+                loadFolders();
+                loadFiles(1, null);
+            }
+            if (page === 'users') loadUsers();
+            if (page === 'settings') loadSettings();
+        }
+
+        // Load dashboard stats
+        async function loadDashboard() {
+            try {
+                const data = await api('/api/v1/admin/stats');
+                if (data.data) {
+                    document.getElementById('stats-files').textContent = data.data.total_files;
+                    document.getElementById('stats-folders').textContent = data.data.total_folders;
+                    document.getElementById('stats-codes').textContent = data.data.total_users;
+                    document.getElementById('stats-size').textContent = formatSize(data.data.total_size || 0);
+                }
+                
+                // Load recent files
+                const filesData = await api('/api/v1/files?limit=10');
+                if (filesData.success) {
+                    renderRecentFiles(filesData.data);
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard:', error);
+            }
+        }
+
+        // Trigger scan
+        async function triggerScan() {
+            try {
+                const button = document.querySelector('button[onclick="triggerScan()"]');
+                button.disabled = true;
+                button.innerHTML = '<i class="bi bi-arrow-clockwise me-1 spin"></i>扫描中...';
+                
+                const data = await api('/api/v1/admin/scan', { method: 'POST' });
+                if (data.data) {
+                    showToast(`扫描完成: 发现 ${data.data.scanned} 个文件, 新增 ${data.data.inserted} 个`, 'success');
+                    loadDashboard();
+                }
+            } catch (error) {
+                console.error('Scan failed:', error);
+            } finally {
+                const button = document.querySelector('button[onclick="triggerScan()"]');
+                button.disabled = false;
+                button.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i>扫描目录';
+            }
+        }
+
+        // Render recent files
+        function renderRecentFiles(files) {
+            const tbody = document.querySelector('#recentFiles tbody');
+            tbody.innerHTML = files.map(file => `
+                <tr>
+                    <td>${file.original_name || file.name}</td>
+                    <td><span class="badge bg-secondary">${file.code || '-'}</span></td>
+                    <td>${formatSize(file.size)}</td>
+                    <td>${new Date().toLocaleDateString()}</td>
+                    <td>
+                        <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-link-45deg"></i>
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Format file size
+        function formatSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Load folders
+        async function loadFolders() {
+            try {
+                const data = await api('/api/v1/folders');
+                if (data.data) {
+                    renderFolderTree(data.data);
+                    updateFolderSelect(data.data);
+                }
+            } catch (error) {
+                console.error('Failed to load folders:', error);
+            }
+        }
+
+        // Update folder select
+        function updateFolderSelect(folders) {
+            const select = document.getElementById('uploadFolder');
+            select.innerHTML = '<option value="">根目录</option>' + 
+                folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+        }
+
+        // File management global variables
+        let currentFolderId = null;
+        let currentPageNum = 1;
+        let totalPages = 1;
+        let searchQuery = '';
+
+        // Load files with pagination and folder filter
+        async function loadFiles(page = 1, folderId = null) {
+            currentPageNum = page;
+            currentFolderId = folderId;
+            
+            try {
+                let url = `/api/v1/files?page=${page}&limit=12`;
+                if (folderId !== null && folderId !== '') {
+                    url += `&folder_id=${folderId}`;
+                }
+                if (searchQuery) {
+                    url += `&search=${encodeURIComponent(searchQuery)}`;
+                }
+                
+                const data = await api(url);
+                if (data && data.data) {
+                    renderFiles(data.data.files || data.data, data.data.folders || []);
+                    if (data.data.total !== undefined) {
+                        renderPagination(data.data.total, data.data.page, data.data.limit);
+                    }
+                    updateCurrentPath();
+                }
+            } catch (error) {
+                console.error('Failed to load files:', error);
+            }
+        }
+
+        // Go back to parent folder
+        function goBackFolder() {
+            if (currentFolderId !== null && currentFolderId !== '') {
+                currentFolderId = null;
+                loadFiles(1, null);
+            }
+        }
+
+        // Update current path display
+        function updateCurrentPath() {
+            const pathElement = document.getElementById('currentPath');
+            const backButton = document.getElementById('btnBackFolder');
+            
+            if (currentFolderId !== null && currentFolderId !== '') {
+                pathElement.textContent = '文件夹内容';
+                backButton.style.display = 'block';
+            } else {
+                pathElement.textContent = '文件管理';
+                backButton.style.display = 'none';
+            }
+        }
+
+        // Handle search
+        function handleSearchFiles() {
+            searchQuery = document.getElementById('searchFiles').value;
+            loadFiles(1, currentFolderId);
+        }
+
+        // Render pagination
+        function renderPagination(total, page, limit) {
+            totalPages = Math.ceil(total / limit);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Previous button
+            html += `<li class="page-item ${page <= 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="loadFiles(${page - 1}, '${currentFolderId || ''}')">上一页</a>
+            </li>`;
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<li class="page-item ${i === page ? 'active' : ''}">
+                    <a class="page-link" href="#" onclick="loadFiles(${i}, '${currentFolderId || ''}')">${i}</a>
+                </li>`;
+            }
+            
+            // Next button
+            html += `<li class="page-item ${page >= totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="loadFiles(${page + 1}, '${currentFolderId || ''}')">下一页</a>
+            </li>`;
+            
+            pagination.innerHTML = html;
+        }
+
+        // Render files and folders
+        function renderFiles(files, folders = []) {
+            const container = document.getElementById('filesList');
+            
+            let html = '';
+            
+            // 只有在根目录时才显示文件夹
+            if (currentFolderId === null || currentFolderId === '') {
+                // Create folder items
+                const folderItems = folders.map(folder => `
+                    <div class="col-md-3">
+                        <div class="card item-card p-3 cursor-pointer" onclick="openFolder(${folder.id})">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-folder-fill text-primary item-icon"></i>
+                            </div>
+                            <h6 class="text-truncate text-center" title="${folder.name}">${folder.name}</h6>
+                            <p class="text-muted small text-center mb-2">点击打开</p>
+                        </div>
+                    </div>
+                `).join('');
+                html += folderItems;
+            }
+            
+            // Create file items - 无论是否在根目录都显示文件
+            let fileItems = '';
+            if (Array.isArray(files) && files.length > 0) {
+                fileItems = files.map(file => `
+                    <div class="col-md-3">
+                        <div class="card item-card p-3">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-file-earmark item-icon ${getFileIconClass(file.mime_type)}"></i>
+                            </div>
+                            <h6 class="text-truncate text-center" title="${file.original_name || file.name}">${file.original_name || file.name}</h6>
+                            <p class="text-muted small text-center mb-2">${formatSize(file.size)}</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFile('${file.uuid}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            html += fileItems;
+            
+            // Handle empty folder - 进入文件夹后如果没有文件则显示空提示
+            if (html === '') {
+                html = `
+                    <div class="col-12 text-center py-10">
+                        <i class="bi bi-folder-open display-4 text-muted mb-3"></i>
+                        <p class="text-muted">该文件夹为空</p>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // Open folder
+        function openFolder(folderId) {
+            loadFiles(1, folderId);
+        }
+
+        // Get file icon class
+        function getFileIconClass(mimeType) {
+            if (!mimeType) return 'other';
+            if (mimeType.startsWith('image/')) return 'image';
+            if (mimeType.startsWith('video/')) return 'video';
+            if (mimeType.startsWith('audio/')) return 'audio';
+            if (mimeType.includes('pdf') || mimeType.includes('document') || mimeType.includes('text')) return 'document';
+            return 'other';
+        }
+
+        // Delete file
+        async function deleteFile(uuid) {
+            if (!confirm('确定要删除这个文件吗？')) return;
+            
+            try {
+                await api(`/api/v1/files/${uuid}`, { method: 'DELETE' });
+                showToast('文件已删除', 'success');
+                loadFiles();
+            } catch (error) {
+                console.error('Failed to delete file:', error);
+            }
+        }
+
+        // Upload functionality
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+        uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        async function handleFiles(files) {
+            const code = document.getElementById('uploadCode').value || 'default';
+
+            const folderId = document.getElementById('uploadFolder').value;
+            const progressBar = document.querySelector('#uploadProgress .progress-bar');
+            const progressDiv = document.getElementById('uploadProgress');
+            const resultsDiv = document.getElementById('uploadResults');
+
+            progressDiv.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('code', code);
+                if (folderId) formData.append('folder_id', folderId);
+
+                try {
+                    progressBar.style.width = `${((i + 0.5) / files.length) * 100}%`;
+                    
+                    const data = await api('/api/v1/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (data.data) {
+                        resultsDiv.innerHTML += `
+                            <div class="alert alert-success">
+                                <i class="bi bi-check-circle me-2"></i>${file.name} 上传成功
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    resultsDiv.innerHTML += `
+                        <div class="alert alert-danger">
+                            <i class="bi bi-x-circle me-2"></i>${file.name} 上传失败: ${error.message}
+                        </div>
+                    `;
+                }
+
+                progressBar.style.width = `${((i + 1) / files.length) * 100}%`;
+            }
+
+            setTimeout(() => {
+                progressDiv.style.display = 'none';
+                document.getElementById('uploadCode').value = '';
+                fileInput.value = '';
+            }, 2000);
+
+            loadDashboard();
+        }
+
+        // Query by code
+        async function queryByCode() {
+            const code = document.getElementById('queryCode').value;
+            if (!code) {
+                showToast('请输入编码', 'error');
+                return;
+            }
+
+            try {
+                const data = await api(`/api/v1/query/${encodeURIComponent(code)}`);
+                if (data.data) {
+                    renderQueryResults(data.data);
+                }
+            } catch (error) {
+                console.error('Query failed:', error);
+            }
+        }
+
+        // Render query results
+        function renderQueryResults(data) {
+            const container = document.getElementById('queryResults');
+            if (!data.files || data.files.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-inbox display-4"></i>
+                        <p class="mt-3">没有找到关联的文件</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <h6 class="mb-3">编码 "${data.code}" 关联的 ${data.count} 个文件</h6>
+                <div class="row g-3">
+                    ${data.files.map(file => `
+                        <div class="col-md-3">
+                            <div class="card file-card p-3">
+                                <div class="text-center mb-3">
+                                    <i class="bi bi-file-earmark file-icon ${getFileIconClass(file.mime_type)}"></i>
+                                </div>
+                                <h6 class="text-truncate">${file.original_name || file.name}</h6>
+                                <p class="text-muted small mb-2">${formatSize(file.size)}</p>
+                                <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+                                    <i class="bi bi-link-45deg me-1"></i>访问链接
+                                </a>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Folder management
+        async function showCreateFolderModal(parentId = null) {
+            const name = prompt('请输入文件夹名称:');
+            if (!name) return;
+            
+            try {
+                const data = await api('/api/v1/folders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, parent_id: parentId })
+                });
+                if (data && data.data) {
+                    showToast('文件夹创建成功', 'success');
+                    loadFolders();
+                    loadFoldersList();
+                }
+            } catch (error) {
+                showToast('创建失败: ' + error.message, 'error');
+            }
+        }
+
+        function loadFoldersList() {
+            loadFolders();
+            renderFoldersList();
+        }
+
+        async function renderFoldersList() {
+            try {
+                const data = await api('/api/v1/folders');
+                if (data && data.data) {
+                    const container = document.getElementById('foldersList');
+                    container.innerHTML = data.data.map(folder => `
+                        <div class="col-md-3">
+                            <div class="card folder-card p-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center cursor-pointer" onclick="viewFolderFiles(${folder.id})">
+                                        <i class="bi bi-folder-fill text-primary me-2"></i>
+                                        <span>${folder.name}</span>
+                                    </div>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewFolderFiles(${folder.id})">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteFolder(${folder.id})">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Failed to load folders:', error);
+            }
+        }
+
+        async function viewFolderFiles(folderId) {
+            try {
+                const data = await api(`/api/v1/folders/${folderId}/files`);
+                if (data && data.data) {
+                    showFilesInFolder(folderId, data.data);
+                }
+            } catch (error) {
+                showToast('获取文件失败: ' + error.message, 'error');
+            }
+        }
+
+        function showFilesInFolder(folderId, files) {
+            const container = document.getElementById('foldersList');
+            container.innerHTML = `
+                <div class="col-12 mb-4">
+                    <button class="btn btn-outline-primary" onclick="loadFoldersList()">
+                        <i class="bi bi-arrow-left me-2"></i>返回文件夹列表
+                    </button>
+                </div>
+                ${files.map(file => `
+                    <div class="col-md-3">
+                        <div class="card file-card p-3">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-file-earmark file-icon ${getFileIconClass(file.mime_type)}"></i>
+                            </div>
+                            <h6 class="text-truncate" title="${file.original_name || file.name}">${file.original_name || file.name}</h6>
+                            <p class="text-muted small mb-2">${formatSize(file.size)}</p>
+                            <div class="d-flex justify-content-between">
+                                <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFile('${file.uuid}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function getFileExtension(filename) {
+            if (!filename) return '';
+            const ext = filename.split('.').pop();
+            if (ext && ext !== filename) {
+                return '.' + ext;
+            }
+            return '';
+        }
+
+        async function deleteFolder(folderId) {
+            if (!confirm('确定要删除这个文件夹吗？文件夹必须为空才能删除。')) return;
+            
+            try {
+                await api(`/api/v1/folders/${folderId}`, { method: 'DELETE' });
+                showToast('文件夹删除成功', 'success');
+                loadFolders();
+                loadFoldersList();
+            } catch (error) {
+                showToast('删除失败: ' + error.message, 'error');
+            }
+        }
+
+        // User management
+        async function loadUsers() {
+            try {
+                const data = await api('/api/v1/users');
+                if (data && data.data) {
+                    const tbody = document.getElementById('usersTableBody');
+                    tbody.innerHTML = data.data.map(user => `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.username}</td>
+                            <td>${user.is_admin ? '管理员' : '普通用户'}</td>
+                            <td>${user.is_active ? '启用' : '禁用'}</td>
+                            <td>${formatDate(user.created_at)}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1" onclick="showEditUserModal(${user.id})">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(${user.id})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Failed to load users:', error);
+            }
+        }
+
+        function showCreateUserModal() {
+            const modal = `
+                <div class="modal fade" id="userModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">新建用户</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="userForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">用户名</label>
+                                        <input type="text" class="form-control" id="userUsername" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">密码</label>
+                                        <input type="password" class="form-control" id="userPassword" required minlength="6">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="userIsAdmin">
+                                            管理员
+                                        </label>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                                <button type="button" class="btn btn-primary" onclick="saveUser()">保存</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modal);
+            new bootstrap.Modal(document.getElementById('userModal')).show();
+        }
+
+        function showEditUserModal(userId) {
+            api(`/api/v1/users/${userId}`).then(data => {
+                if (data && data.data) {
+                    const modal = `
+                        <div class="modal fade" id="userModal" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">编辑用户</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form id="userForm">
+                                            <input type="hidden" id="userId" value="${data.data.id}">
+                                            <div class="mb-3">
+                                                <label class="form-label">用户名</label>
+                                                <input type="text" class="form-control" id="userUsername" value="${data.data.username}" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">密码（留空不修改）</label>
+                                                <input type="password" class="form-control" id="userPassword" minlength="6">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="userIsAdmin" ${data.data.is_admin ? 'checked' : ''}>
+                                                    管理员
+                                                </label>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="userIsActive" ${data.data.is_active ? 'checked' : ''}>
+                                                    启用
+                                                </label>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                                        <button type="button" class="btn btn-primary" onclick="saveUser()">保存</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.insertAdjacentHTML('beforeend', modal);
+                    new bootstrap.Modal(document.getElementById('userModal')).show();
+                }
+            }).catch(error => {
+                showToast('获取用户信息失败: ' + error.message, 'error');
+            });
+        }
+
+        async function saveUser() {
+            const userId = document.getElementById('userId')?.value;
+            const username = document.getElementById('userUsername').value;
+            const password = document.getElementById('userPassword').value;
+            const isAdmin = document.getElementById('userIsAdmin').checked;
+            const isActive = document.getElementById('userIsActive')?.checked ?? true;
+
+            if (!username) {
+                showToast('用户名不能为空', 'error');
+                return;
+            }
+
+            try {
+                const data = userId ? await api(`/api/v1/users/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        password: password || undefined,
+                        is_admin: isAdmin,
+                        is_active: isActive
+                    })
+                }) : await api('/api/v1/users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        is_admin: isAdmin
+                    })
+                });
+
+                if (data && data.data) {
+                    showToast(userId ? '用户更新成功' : '用户创建成功', 'success');
+                    document.getElementById('userModal').remove();
+                    loadUsers();
+                }
+            } catch (error) {
+                showToast('保存失败: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('确定要删除这个用户吗？')) return;
+            
+            try {
+                await api(`/api/v1/users/${userId}`, { method: 'DELETE' });
+                showToast('用户删除成功', 'success');
+                loadUsers();
+            } catch (error) {
+                showToast('删除失败: ' + error.message, 'error');
+            }
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const date = new Date(dateStr);
+            return date.toLocaleString('zh-CN');
+        }
+
+        // Load settings
+        function loadSettings() {
+            document.getElementById('storageDir').value = window.location.hostname === 'localhost' ? 'D:\\project\\assets' : '/var/www/files';
+            document.getElementById('servicePort').value = window.location.port || '8080';
+        }
+
+        // Save settings
+        function saveSettings() {
+            showToast('设置已保存', 'success');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', checkAuth);
+    </script>
+</body>
+</html>

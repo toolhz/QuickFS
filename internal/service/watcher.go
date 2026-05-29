@@ -3,11 +3,9 @@ package service
 import (
 	"os"
 	"path/filepath"
-	"strings"
 	"sync"
 
 	"github.com/fsnotify/fsnotify"
-	"github.com/gofrs/uuid"
 	"go.uber.org/zap"
 
 	"quickfs/internal/database"
@@ -184,7 +182,7 @@ func (fw *FileWatcher) syncFile(path string) {
 
 	if !exists {
 		ext := filepath.Ext(info.Name())
-		mimeType := DetectMimeType(ext, nil)
+		mimeType := DetectMimeType(ext)
 
 		record := &model.FileRecord{
 			FileUUID:     uuidStr,

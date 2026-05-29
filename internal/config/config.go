@@ -14,6 +14,8 @@ type Config struct {
 	Database DatabaseConfig
 	Share    ShareConfig
 	Log      LogConfig
+	Auth     AuthConfig
+	App      AppConfig
 }
 
 type ServerConfig struct {
@@ -22,7 +24,13 @@ type ServerConfig struct {
 }
 
 type DatabaseConfig struct {
-	Path            string
+	Type            string // sqlite, postgres, mysql
+	Path            string // for sqlite
+	Host            string // for postgres/mysql
+	Port            int    // for postgres/mysql
+	User            string // for postgres/mysql
+	Password        string // for postgres/mysql
+	DBName          string // for postgres/mysql
 	MaxOpenConns    int
 	MaxIdleConns    int
 	ConnMaxLifetime time.Duration
@@ -41,6 +49,15 @@ type LogConfig struct {
 	MaxAge     int
 	MaxBackups int
 	Compress   bool
+}
+
+type AuthConfig struct {
+	Tokens       []string // 预配置的 Token 列表
+	RequireToken bool     // 是否要求 Token 验证
+}
+
+type AppConfig struct {
+	BaseURL string // 应用基础 URL，用于生成访问链接
 }
 
 var AppCfg *Config
@@ -66,7 +83,13 @@ func Load(configPath string, shareDir string) error {
 			Port: viper.GetInt("server.port"),
 		},
 		Database: DatabaseConfig{
+			Type:            viper.GetString("database.type"),
 			Path:            viper.GetString("database.path"),
+			Host:            viper.GetString("database.host"),
+			Port:            viper.GetInt("database.port"),
+			User:            viper.GetString("database.user"),
+			Password:        viper.GetString("database.password"),
+			DBName:          viper.GetString("database.dbname"),
 			MaxOpenConns:    viper.GetInt("database.max_open_conns"),
 			MaxIdleConns:    viper.GetInt("database.max_idle_conns"),
 			ConnMaxLifetime: viper.GetDuration("database.conn_max_lifetime"),
@@ -84,6 +107,22 @@ func Load(configPath string, shareDir string) error {
 			MaxBackups: viper.GetInt("log.max_backups"),
 			Compress:   viper.GetBool("log.compress"),
 		},
+		Auth: AuthConfig{
+			Tokens:       viper.GetStringSlice("auth.tokens"),
+			RequireToken: viper.GetBool("auth.require_token"),
+		},
+		App: AppConfig{
+			BaseURL: viper.GetString("app.base_url"),
+		},
+	}
+
+	// 设置默认值
+	if AppCfg.Database.Type == "" {
+		AppCfg.Database.Type = "sqlite"
+	}
+	if AppCfg.Auth.RequireToken == false && len(AppCfg.Auth.Tokens) == 0 {
+		// 如果没有配置 token，默认不要求验证（开发模式）
+		AppCfg.Auth.RequireToken = false
 	}
 
 	if err := Validate(); err != nil {
@@ -98,11 +137,15 @@ func Validate() error {
 		return fmt.Errorf("share.dir is required")
 	}
 
+	// 检查存储目录是否存在，不存在则创建
+	if _, err := os.Stat(AppCfg.Share.Dir); os.IsNotExist(err) {
+		if err := os.MkdirAll(AppCfg.Share.Dir, 0755); err != nil {
+			return fmt.Errorf("failed to create share.dir: %w", err)
+		}
+	}
+
 	info, err := os.Stat(AppCfg.Share.Dir)
 	if err != nil {
-		if os.IsNotExist(err) {
-			return fmt.Errorf("share.dir does not exist: %s", AppCfg.Share.Dir)
-		}
 		return fmt.Errorf("share.dir is not accessible: %w", err)
 	}
 
@@ -110,25 +153,21 @@ func Validate() error {
 		return fmt.Errorf("share.dir must be a directory: %s", AppCfg.Share.Dir)
 	}
 
-	if err := checkReadable(AppCfg.Share.Dir); err != nil {
-		return fmt.Errorf("share.dir is not readable: %w", err)
+	if err := checkWritable(AppCfg.Share.Dir); err != nil {
+		return fmt.Errorf("share.dir is not writable: %w", err)
 	}
 
-	dbDir := ""
-	if AppCfg.Database.Path != "" {
-		dbDir = getDir(AppCfg.Database.Path)
-	}
-	if dbDir != "" {
-		if err := os.MkdirAll(dbDir, 0755); err != nil {
-			return fmt.Errorf("database directory is not writable: %s", dbDir)
+	// 验证数据库配置
+	if AppCfg.Database.Type == "sqlite" {
+		if AppCfg.Database.Path == "" {
+			AppCfg.Database.Path = "./data/quickfs.db"
 		}
-		testFile := dbDir + string(os.PathSeparator) + ".write_test"
-		f, err := os.Create(testFile)
-		if err != nil {
-			return fmt.Errorf("database directory is not writable: %s", dbDir)
+		dbDir := getDir(AppCfg.Database.Path)
+		if dbDir != "" {
+			if err := os.MkdirAll(dbDir, 0755); err != nil {
+				return fmt.Errorf("database directory is not writable: %s", dbDir)
+			}
 		}
-		f.Close()
-		os.Remove(testFile)
 	}
 
 	if AppCfg.Server.Port < 1 || AppCfg.Server.Port > 65535 {
@@ -156,6 +195,30 @@ func checkReadable(dir string) error {
 	return nil
 }
 
+func checkWritable(dir string) error {
+	testFile := dir + string(os.PathSeparator) + ".write_test"
+	f, err := os.Create(testFile)
+	if err != nil {
+		return err
+	}
+	f.Close()
+	os.Remove(testFile)
+	return nil
+}
+
 func GetAddress() string {
 	return fmt.Sprintf("%s:%d", AppCfg.Server.Host, AppCfg.Server.Port)
+}
+
+// GetBaseURL 获取基础 URL
+func GetBaseURL() string {
+	if AppCfg.App.BaseURL != "" {
+		return strings.TrimRight(AppCfg.App.BaseURL, "/")
+	}
+	// 使用 localhost 而不是 0.0.0.0，因为 0.0.0.0 在浏览器中无法访问
+	host := AppCfg.Server.Host
+	if host == "0.0.0.0" {
+		host = "localhost"
+	}
+	return fmt.Sprintf("http://%s:%d", host, AppCfg.Server.Port)
 }

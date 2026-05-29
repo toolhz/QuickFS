@@ -3,13 +3,14 @@ host = "0.0.0.0"
 port = 8080
 
 [database]
+type = "sqlite"
 path = "./data/quickfs.db"
 max_open_conns = 5
 max_idle_conns = 2
 conn_max_lifetime = "1h"
 
 [share]
-dir = "./share"
+dir = "./storage"
 
 [log]
 level = "info"
@@ -20,3 +21,15 @@ max_size = 100
 max_age = 7
 max_backups = 7
 compress = true
+
+[auth]
+# 预配置的 Token 列表
+tokens = ["your-secret-token-here"]
+# 是否要求 Token 验证（生产环境建议设为 true）
+require_token = false
+
+[app]
+# 应用基础 URL，用于生成访问链接
+# 如果部署在反向代理后面，请设置为实际的访问地址
+# 例如：base_url = "https://files.example.com"
+base_url = ""
