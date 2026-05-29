@@ -1,4 +1,4 @@
-# QuickFS v1.0.0
+# QuickFS v1.0.1
 
 一个简单、安全的文件管理与共享服务，基于 Go 语言开发，提供完整的 Web 界面和 RESTful API。
 
