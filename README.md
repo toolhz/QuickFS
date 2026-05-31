@@ -1,4 +1,4 @@
-# QuickFS v1.0.1
+# QuickFS v1.0.5
 
 一个简单、安全的文件管理与共享服务，基于 Go 语言开发，提供完整的 Web 界面和 RESTful API。
 
@@ -41,7 +41,8 @@ go run cmd/quickfs/main.go --config=configs/config.toml
 
 # 访问服务
 # 浏览器打开: http://localhost:8080
-# 默认登录: admin / admin
+# 首次启动会自动创建管理员账户，初始密码会在启动日志中输出
+# 请注意查看控制台日志中的 "default admin user created" 信息
 ```
 
 ### 方式二：编译后运行
@@ -125,7 +126,7 @@ compress = true          # 是否压缩旧日志
 
 4. **访问**
    - 打开浏览器访问: http://localhost:8080
-   - 默认管理员账号: admin / admin
+   - 首次启动时请查看控制台日志获取初始密码
 
 ### Linux
 

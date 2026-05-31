@@ -86,6 +86,12 @@ func SessionAuthMiddleware(repo repository.Repository) gin.HandlerFunc {
 			return
 		}
 
+		// 自动续期：如果会话将在 2 小时内过期，则续期
+		if session.ExpiresAt.Before(time.Now().Add(2 * time.Hour)) {
+			session.ExpiresAt = time.Now().Add(24 * time.Hour)
+			repo.UpdateSessionExpiry(sessionID, session.ExpiresAt)
+		}
+
 		// 将用户信息存入上下文
 		c.Set("user_id", session.UserID)
 		c.Set("username", session.Username)

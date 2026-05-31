@@ -3,8 +3,12 @@
   "meta": {
     "project_name": "",
     "language": "rust",
-    "generated_at": "2026-07-03T22:03:13Z",
-    "root_path": "d:\\project\\QuickFS"
+    "generated_at": "2026-07-04T04:24:40Z",
+    "root_path": "d:\\project\\quickfs",
+    "total_lines": 4734,
+    "code_lines": 3596,
+    "blank_lines": 632,
+    "comment_lines": 506
   },
   "structure": {
     "type": "directory",
@@ -14,1045 +18,25 @@
   },
   "symbols": [
     {
-      "id": "go:internal\\handler\\admin.go:GetStats",
-      "name": "GetStats",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\admin.go",
-        "line": 58,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\mime.go:GetExtension",
-      "name": "GetExtension",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\mime.go",
-        "line": 119,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:Load",
-      "name": "Load",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\config\\config.go",
-        "line": 65,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:UpdateToken",
-      "name": "UpdateToken",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 497,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:Start",
-      "name": "Start",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 44,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:watchLoop",
-      "name": "watchLoop",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 65,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetTokenByToken",
-      "name": "GetTokenByToken",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 442,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner_test.go:containsExpected",
-      "name": "containsExpected",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner_test.go",
-        "line": 38,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:InsertFile",
-      "name": "InsertFile",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 207,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:FileExists",
-      "name": "FileExists",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 284,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:InsertFolder",
-      "name": "InsertFolder",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 316,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner.go:getOrCreateFolder",
-      "name": "getOrCreateFolder",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner.go",
-        "line": 158,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:syncFile",
-      "name": "syncFile",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 161,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\response.go:RespondNotFound",
-      "name": "RespondNotFound",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\response.go",
-        "line": 46,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner.go:NewFileScanner",
-      "name": "NewFileScanner",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner.go",
-        "line": 23,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\folder.go:NewFolderHandler",
-      "name": "NewFolderHandler",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\folder.go",
-        "line": 24,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\file.go:DeleteFile",
-      "name": "DeleteFile",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\file.go",
-        "line": 184,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\response.go:RespondError",
-      "name": "RespondError",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\response.go",
-        "line": 13,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\response.go:RespondSuccess",
-      "name": "RespondSuccess",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\response.go",
-        "line": 32,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:DeleteToken",
-      "name": "DeleteToken",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 507,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\file.go:NewFileHandler",
-      "name": "NewFileHandler",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\file.go",
-        "line": 27,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite.go:InsertFile",
-      "name": "InsertFile",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite.go",
-        "line": 115,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\auth.go:NewRepositoryTokenValidator",
-      "name": "NewRepositoryTokenValidator",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\auth.go",
-        "line": 114,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:generateRandomPassword",
-      "name": "generateRandomPassword",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 183,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite_test.go:TestGetFileByUUIDNotFound",
-      "name": "TestGetFileByUUIDNotFound",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite_test.go",
-        "line": 83,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:Close",
-      "name": "Close",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 193,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:ListUsers",
-      "name": "ListUsers",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 609,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\mime.go:DetectMimeTypeWithContent",
-      "name": "DetectMimeTypeWithContent",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\mime.go",
-        "line": 22,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:onWrite",
-      "name": "onWrite",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 142,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\ratelimit.go:init",
-      "name": "init",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\ratelimit.go",
-        "line": 25,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\logger.go:Sync",
-      "name": "Sync",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\logger.go",
-        "line": 78,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:DeleteFile",
-      "name": "DeleteFile",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 278,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:DeleteUser",
-      "name": "DeleteUser",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 603,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:DeleteSession",
-      "name": "DeleteSession",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 661,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:UpdateUser",
-      "name": "UpdateUser",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 590,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\folder.go:buildFolderTree",
-      "name": "buildFolderTree",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\folder.go",
-        "line": 173,
-        "column": 25
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetSessionByID",
-      "name": "GetSessionByID",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 644,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:handleEvent",
-      "name": "handleEvent",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 86,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite_test.go:TestFileExists",
-      "name": "TestFileExists",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite_test.go",
-        "line": 97,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner.go:ScanAndSync",
-      "name": "ScanAndSync",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner.go",
-        "line": 28,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner_test.go:TestFileScanner",
-      "name": "TestFileScanner",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner_test.go",
-        "line": 89,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:GetBaseURL",
-      "name": "GetBaseURL",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\config\\config.go",
-        "line": 214,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\file.go:GetFilesByDir",
-      "name": "GetFilesByDir",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\file.go",
-        "line": 231,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:InsertSession",
-      "name": "InsertSession",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 633,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\ratelimit.go:RateLimitMiddleware",
-      "name": "RateLimitMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\ratelimit.go",
-        "line": 72,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
       "id": "go:internal\\repository\\sqlite.go:NewSQLiteRepository",
       "name": "NewSQLiteRepository",
       "kind": "function",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 24,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite.go:GetFileByUUID",
-      "name": "GetFileByUUID",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite.go",
-        "line": 100,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\session.go:SessionAuthMiddleware",
-      "name": "SessionAuthMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\session.go",
-        "line": 17,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetTokenByID",
-      "name": "GetTokenByID",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 459,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\request_logger.go:RequestLoggerMiddleware",
-      "name": "RequestLoggerMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\request_logger.go",
-        "line": 16,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\folder.go:GetFolderFiles",
-      "name": "GetFolderFiles",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\folder.go",
-        "line": 277,
-        "column": 25
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\mime.go:DetectMimeType",
-      "name": "DetectMimeType",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\mime.go",
-        "line": 13,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\cors.go:CORSMiddleware",
-      "name": "CORSMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\cors.go",
-        "line": 10,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite.go:FileExists",
-      "name": "FileExists",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite.go",
-        "line": 127,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\model\\response.go:Error",
-      "name": "Error",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\model\\response.go",
-        "line": 19,
-        "column": 20
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:NewSQLiteRepositoryFromDB",
-      "name": "NewSQLiteRepositoryFromDB",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 53,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner_test.go:TestGetExtension",
-      "name": "TestGetExtension",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner_test.go",
-        "line": 45,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:onCreate",
-      "name": "onCreate",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 104,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\session.go:CombinedAuthMiddleware",
-      "name": "CombinedAuthMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\session.go",
-        "line": 100,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetFileByUUID",
-      "name": "GetFileByUUID",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 222,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetFilesByCode",
-      "name": "GetFilesByCode",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 238,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\admin.go:ScanFiles",
-      "name": "ScanFiles",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\admin.go",
-        "line": 35,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\file.go:ServeFile",
-      "name": "ServeFile",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\file.go",
-        "line": 41,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\recovery.go:RecoveryMiddleware",
-      "name": "RecoveryMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\recovery.go",
-        "line": 10,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:GetAddress",
-      "name": "GetAddress",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\config\\config.go",
-        "line": 209,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\response.go:RespondBadRequest",
-      "name": "RespondBadRequest",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\response.go",
-        "line": 38,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\auth.go:ValidateToken",
-      "name": "ValidateToken",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\auth.go",
-        "line": 136,
-        "column": 35
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:DeleteFolder",
-      "name": "DeleteFolder",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 400,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\cors.go:CORSMiddlewareRelaxed",
-      "name": "CORSMiddlewareRelaxed",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\cors.go",
-        "line": 23,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\auth.go:NewCompositeTokenValidator",
-      "name": "NewCompositeTokenValidator",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\auth.go",
-        "line": 129,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:InsertToken",
-      "name": "InsertToken",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 427,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:ListTokens",
-      "name": "ListTokens",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 476,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\folder.go:GetFolderTree",
-      "name": "GetFolderTree",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\folder.go",
-        "line": 160,
-        "column": 25
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:NewFileWatcher",
-      "name": "NewFileWatcher",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 28,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\auth.go:Login",
-      "name": "Login",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\auth.go",
-        "line": 38,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:UpdateFolder",
-      "name": "UpdateFolder",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 394,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:checkWritable",
-      "name": "checkWritable",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\config\\config.go",
-        "line": 198,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\file.go:ListFiles",
-      "name": "ListFiles",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\file.go",
-        "line": 133,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetFoldersByParent",
-      "name": "GetFoldersByParent",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 346,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:ListAllFolders",
-      "name": "ListAllFolders",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 406,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner_test.go:TestGenerateUUIDFromPath",
-      "name": "TestGenerateUUIDFromPath",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner_test.go",
-        "line": 67,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite.go:createTables",
-      "name": "createTables",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite.go",
-        "line": 58,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\file.go:GetFileInfo",
-      "name": "GetFileInfo",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\file.go",
-        "line": 90,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\auth.go:GetCurrentUser",
-      "name": "GetCurrentUser",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\auth.go",
-        "line": 132,
-        "column": 23
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\validation.go:ValidateUUIDMiddleware",
-      "name": "ValidateUUIDMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\validation.go",
-        "line": 15,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:ListFiles",
-      "name": "ListFiles",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 294,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite_test.go:TestInitDB",
-      "name": "TestInitDB",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite_test.go",
         "line": 34,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\auth.go:NewAuthHandler",
+      "name": "NewAuthHandler",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\auth.go",
+        "line": 23,
         "column": 6
       },
       "visibility": "public"
@@ -1070,62 +54,278 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\repository\\sqlite.go:GetFilesByFolder",
-      "name": "GetFilesByFolder",
+      "id": "go:internal\\handler\\folder.go:NewFolderHandler",
+      "name": "NewFolderHandler",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\folder.go",
+        "line": 24,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:ListUsers",
+      "name": "ListUsers",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 258,
+        "line": 508,
         "column": 28
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\handler\\upload.go:NewUploadHandler",
-      "name": "NewUploadHandler",
+      "id": "go:internal\\repository\\sqlite.go:ListTokens",
+      "name": "ListTokens",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 663,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:Ping",
+      "name": "Ping",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 720,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:initTables",
+      "name": "initTables",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 59,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\config\\config.go:checkWritable",
+      "name": "checkWritable",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\handler\\upload.go",
-        "line": 30,
+        "file": "internal\\config\\config.go",
+        "line": 198,
         "column": 6
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\handler\\folder.go:CreateFolder",
-      "name": "CreateFolder",
+      "id": "go:internal\\handler\\admin.go:NewAdminHandler",
+      "name": "NewAdminHandler",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\admin.go",
+        "line": 21,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:DeleteExpiredSessions",
+      "name": "DeleteExpiredSessions",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 567,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner.go:StartFileScanner",
+      "name": "StartFileScanner",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner.go",
+        "line": 209,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetFoldersByCode",
+      "name": "GetFoldersByCode",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 583,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:cmd\\quickfs\\main.go:main",
+      "name": "main",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "cmd\\quickfs\\main.go",
+        "line": 23,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\user.go:GetUser",
+      "name": "GetUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\user.go",
+        "line": 64,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\session.go:SessionAuthMiddleware",
+      "name": "SessionAuthMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\session.go",
+        "line": 17,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:UpdateFolder",
+      "name": "UpdateFolder",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 605,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:Close",
+      "name": "Close",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 173,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetTokenByToken",
+      "name": "GetTokenByToken",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 631,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\folder.go:GetFolderFiles",
+      "name": "GetFolderFiles",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\handler\\folder.go",
-        "line": 43,
+        "line": 277,
         "column": 25
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\handler\\upload.go:processSingleFile",
-      "name": "processSingleFile",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\upload.go",
-        "line": 343,
-        "column": 25
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\mime.go:GetFileInfoFromRecord",
-      "name": "GetFileInfoFromRecord",
+      "id": "go:internal\\handler\\response.go:RespondError",
+      "name": "RespondError",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\service\\mime.go",
-        "line": 89,
+        "file": "internal\\handler\\response.go",
+        "line": 13,
         "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetFileByUUID",
+      "name": "GetFileByUUID",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 190,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:ListFilesWithSearch",
+      "name": "ListFilesWithSearch",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 272,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetFolderByID",
+      "name": "GetFolderByID",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 410,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:InsertUser",
+      "name": "InsertUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 697,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner.go:getOrCreateFolder",
+      "name": "getOrCreateFolder",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner.go",
+        "line": 158,
+        "column": 24
       },
       "visibility": "public"
     },
@@ -1142,50 +342,242 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\repository\\sqlite.go:DeleteExpiredSessions",
-      "name": "DeleteExpiredSessions",
+      "id": "go:internal\\handler\\user.go:ListUsers",
+      "name": "ListUsers",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\user.go",
+        "line": 36,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:onRemove",
+      "name": "onRemove",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 117,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\folder.go:buildFolderTree",
+      "name": "buildFolderTree",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\folder.go",
+        "line": 173,
+        "column": 25
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:DeleteFolder",
+      "name": "DeleteFolder",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 667,
+        "line": 470,
         "column": 28
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\repository\\sqlite.go:GetFoldersByCode",
-      "name": "GetFoldersByCode",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 375,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:Validate",
-      "name": "Validate",
+      "id": "go:internal\\service\\mime.go:DetectMimeType",
+      "name": "DetectMimeType",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\config\\config.go",
-        "line": 135,
+        "file": "internal\\service\\mime.go",
+        "line": 13,
         "column": 6
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\repository\\sqlite.go:InsertUser",
-      "name": "InsertUser",
+      "id": "go:internal\\middleware\\auth.go:AuthMiddleware",
+      "name": "AuthMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\auth.go",
+        "line": 20,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner_test.go:TestDetectMimeType",
+      "name": "TestDetectMimeType",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner_test.go",
+        "line": 9,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:StopFileWatcher",
+      "name": "StopFileWatcher",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 208,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:InsertFolder",
+      "name": "InsertFolder",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 532,
+        "line": 393,
         "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\config\\config.go:GetAddress",
+      "name": "GetAddress",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\config\\config.go",
+        "line": 209,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite.go:GetFilesByDir",
+      "name": "GetFilesByDir",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite.go",
+        "line": 80,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner.go:NewFileScanner",
+      "name": "NewFileScanner",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner.go",
+        "line": 23,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\auth.go:Logout",
+      "name": "Logout",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\auth.go",
+        "line": 109,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:UpdateUser",
+      "name": "UpdateUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 527,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite_test.go:TestGetFileByUUIDNotFound",
+      "name": "TestGetFileByUUIDNotFound",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite_test.go",
+        "line": 83,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\request_logger.go:RequestLoggerMiddleware",
+      "name": "RequestLoggerMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\request_logger.go",
+        "line": 16,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:DeleteUser",
+      "name": "DeleteUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 714,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\mime.go:DetectMimeTypeWithContent",
+      "name": "DetectMimeTypeWithContent",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\mime.go",
+        "line": 22,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner.go:ScanAndSync",
+      "name": "ScanAndSync",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner.go",
+        "line": 28,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite.go:InsertFile",
+      "name": "InsertFile",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite.go",
+        "line": 115,
+        "column": 6
       },
       "visibility": "public"
     },
@@ -1208,68 +600,20 @@
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 134,
+        "line": 139,
         "column": 28
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\database\\sqlite_test.go:setupTestDB",
-      "name": "setupTestDB",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite_test.go",
-        "line": 12,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\auth.go:AuthMiddleware",
-      "name": "AuthMiddleware",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\auth.go",
-        "line": 20,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner.go:StartFileScanner",
-      "name": "StartFileScanner",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner.go",
-        "line": 209,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\ratelimit.go:isAllowed",
-      "name": "isAllowed",
+      "id": "go:internal\\handler\\user.go:CreateUser",
+      "name": "CreateUser",
       "kind": "method",
       "language": "go",
       "location": {
-        "file": "internal\\middleware\\ratelimit.go",
-        "line": 47,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite_test.go:TestInsertAndGetFile",
-      "name": "TestInsertAndGetFile",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite_test.go",
-        "line": 47,
-        "column": 6
+        "file": "internal\\handler\\user.go",
+        "line": 100,
+        "column": 23
       },
       "visibility": "public"
     },
@@ -1286,110 +630,62 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\handler\\folder.go:ListFolders",
-      "name": "ListFolders",
+      "id": "go:internal\\service\\watcher.go:onCreate",
+      "name": "onCreate",
       "kind": "method",
       "language": "go",
       "location": {
-        "file": "internal\\handler\\folder.go",
-        "line": 120,
-        "column": 25
+        "file": "internal\\service\\watcher.go",
+        "line": 104,
+        "column": 24
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\database\\sqlite.go:DeleteFile",
+      "id": "go:internal\\middleware\\validation.go:ValidateUUID",
+      "name": "ValidateUUID",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\validation.go",
+        "line": 11,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\admin.go:GetStats",
+      "name": "GetStats",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\admin.go",
+        "line": 58,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner_test.go:TestGetExtension",
+      "name": "TestGetExtension",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner_test.go",
+        "line": 45,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:DeleteFile",
       "name": "DeleteFile",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite.go",
-        "line": 121,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:checkReadable",
-      "name": "checkReadable",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\config\\config.go",
-        "line": 189,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\middleware\\logger.go:InitLogger",
-      "name": "InitLogger",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\middleware\\logger.go",
-        "line": 16,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:ValidateToken",
-      "name": "ValidateToken",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 513,
+        "line": 377,
         "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\upload.go:UploadMultipleFiles",
-      "name": "UploadMultipleFiles",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\upload.go",
-        "line": 308,
-        "column": 25
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\config\\config.go:getDir",
-      "name": "getDir",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\config\\config.go",
-        "line": 180,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:createTables",
-      "name": "createTables",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 65,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\scanner.go:generateUUIDFromPath",
-      "name": "generateUUIDFromPath",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\scanner.go",
-        "line": 202,
-        "column": 6
       },
       "visibility": "public"
     },
@@ -1406,73 +702,109 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\handler\\upload.go:detectMimeTypeFromReader",
-      "name": "detectMimeTypeFromReader",
+      "id": "go:internal\\service\\watcher.go:NewFileWatcher",
+      "name": "NewFileWatcher",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\handler\\upload.go",
-        "line": 234,
+        "file": "internal\\service\\watcher.go",
+        "line": 28,
         "column": 6
       },
       "visibility": "public"
     },
     {
-      "id": "go:cmd\\quickfs\\main.go:main",
-      "name": "main",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "cmd\\quickfs\\main.go",
-        "line": 23,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:Ping",
-      "name": "Ping",
+      "id": "go:internal\\handler\\file.go:DeleteFile",
+      "name": "DeleteFile",
       "kind": "method",
       "language": "go",
       "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 201,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\database\\sqlite.go:GetFilesByDir",
-      "name": "GetFilesByDir",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\database\\sqlite.go",
-        "line": 80,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\auth.go:Logout",
-      "name": "Logout",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\auth.go",
-        "line": 109,
+        "file": "internal\\handler\\file.go",
+        "line": 224,
         "column": 23
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\middleware\\validation.go:ValidateDirParam",
-      "name": "ValidateDirParam",
+      "id": "go:internal\\middleware\\recovery.go:RecoveryMiddleware",
+      "name": "RecoveryMiddleware",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\middleware\\validation.go",
-        "line": 31,
+        "file": "internal\\middleware\\recovery.go",
+        "line": 10,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:FileExists",
+      "name": "FileExists",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 573,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\mime.go:getMimeFromExtension",
+      "name": "getMimeFromExtension",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\mime.go",
+        "line": 35,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetFilesByFolder",
+      "name": "GetFilesByFolder",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 228,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:InsertToken",
+      "name": "InsertToken",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 614,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\folder.go:GetFolderTree",
+      "name": "GetFolderTree",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\folder.go",
+        "line": 160,
+        "column": 25
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:StartFileWatcher",
+      "name": "StartFileWatcher",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 35,
         "column": 6
       },
       "visibility": "public"
@@ -1490,122 +822,62 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\model\\response.go:NewAppError",
-      "name": "NewAppError",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\model\\response.go",
-        "line": 23,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetUserByID",
-      "name": "GetUserByID",
+      "id": "go:internal\\repository\\sqlite.go:GetSessionByID",
+      "name": "GetSessionByID",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 554,
+        "line": 545,
         "column": 28
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\service\\watcher.go:onRemove",
-      "name": "onRemove",
+      "id": "go:internal\\config\\config.go:GetBaseURL",
+      "name": "GetBaseURL",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\config\\config.go",
+        "line": 214,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner_test.go:containsExpected",
+      "name": "containsExpected",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner_test.go",
+        "line": 38,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite_test.go:TestFileExists",
+      "name": "TestFileExists",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite_test.go",
+        "line": 97,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\file.go:GetFilesByDir",
+      "name": "GetFilesByDir",
       "kind": "method",
       "language": "go",
       "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 117,
-        "column": 24
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\auth.go:RespondErrorWithStatus",
-      "name": "RespondErrorWithStatus",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\auth.go",
-        "line": 215,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\repository\\sqlite.go:GetUserByUsername",
-      "name": "GetUserByUsername",
-      "kind": "method",
-      "language": "go",
-      "location": {
-        "file": "internal\\repository\\sqlite.go",
-        "line": 572,
-        "column": 28
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\admin.go:NewAdminHandler",
-      "name": "NewAdminHandler",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\admin.go",
-        "line": 21,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\response.go:RespondServerError",
-      "name": "RespondServerError",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\response.go",
-        "line": 54,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:StopFileWatcher",
-      "name": "StopFileWatcher",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 208,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\handler\\auth.go:NewAuthHandler",
-      "name": "NewAuthHandler",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\handler\\auth.go",
-        "line": 23,
-        "column": 6
-      },
-      "visibility": "public"
-    },
-    {
-      "id": "go:internal\\service\\watcher.go:StartFileWatcher",
-      "name": "StartFileWatcher",
-      "kind": "function",
-      "language": "go",
-      "location": {
-        "file": "internal\\service\\watcher.go",
-        "line": 35,
-        "column": 6
+        "file": "internal\\handler\\file.go",
+        "line": 271,
+        "column": 23
       },
       "visibility": "public"
     },
@@ -1622,13 +894,229 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\service\\mime.go:getMimeFromExtension",
-      "name": "getMimeFromExtension",
+      "id": "go:internal\\service\\watcher.go:onWrite",
+      "name": "onWrite",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 142,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\response.go:RespondSuccess",
+      "name": "RespondSuccess",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\response.go",
+        "line": 32,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\config\\config.go:checkReadable",
+      "name": "checkReadable",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\config\\config.go",
+        "line": 189,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\mime.go:GetExtension",
+      "name": "GetExtension",
       "kind": "function",
       "language": "go",
       "location": {
         "file": "internal\\service\\mime.go",
-        "line": 35,
+        "line": 119,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\model\\response.go:Error",
+      "name": "Error",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\model\\response.go",
+        "line": 19,
+        "column": 20
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\cors.go:CORSMiddlewareRelaxed",
+      "name": "CORSMiddlewareRelaxed",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\cors.go",
+        "line": 23,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetFilesByCode",
+      "name": "GetFilesByCode",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 206,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\auth.go:RespondErrorWithStatus",
+      "name": "RespondErrorWithStatus",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\auth.go",
+        "line": 215,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\user.go:NewUserHandler",
+      "name": "NewUserHandler",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\user.go",
+        "line": 22,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\upload.go:NewUploadHandler",
+      "name": "NewUploadHandler",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\upload.go",
+        "line": 30,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\validation.go:ValidateUUIDMiddleware",
+      "name": "ValidateUUIDMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\validation.go",
+        "line": 15,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\ratelimit.go:isAllowed",
+      "name": "isAllowed",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\ratelimit.go",
+        "line": 47,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:DeleteSession",
+      "name": "DeleteSession",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 561,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner_test.go:TestFileScanner",
+      "name": "TestFileScanner",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner_test.go",
+        "line": 89,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\auth.go:NewRepositoryTokenValidator",
+      "name": "NewRepositoryTokenValidator",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\auth.go",
+        "line": 114,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner.go:generateUUIDFromPath",
+      "name": "generateUUIDFromPath",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner.go",
+        "line": 202,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\logger.go:InitLogger",
+      "name": "InitLogger",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\logger.go",
+        "line": 16,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\config\\config.go:Load",
+      "name": "Load",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\config\\config.go",
+        "line": 65,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\mime.go:GetFileInfoFromRecord",
+      "name": "GetFileInfoFromRecord",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\mime.go",
+        "line": 89,
         "column": 6
       },
       "visibility": "public"
@@ -1646,26 +1134,446 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\middleware\\validation.go:ValidateUUID",
-      "name": "ValidateUUID",
+      "id": "go:internal\\database\\sqlite.go:DeleteFile",
+      "name": "DeleteFile",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\middleware\\validation.go",
-        "line": 11,
+        "file": "internal\\database\\sqlite.go",
+        "line": 121,
         "column": 6
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\middleware\\auth.go:NewConfigTokenValidator",
-      "name": "NewConfigTokenValidator",
+      "id": "go:internal\\handler\\admin.go:ScanFiles",
+      "name": "ScanFiles",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\admin.go",
+        "line": 35,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite_test.go:TestInitDB",
+      "name": "TestInitDB",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite_test.go",
+        "line": 34,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:handleEvent",
+      "name": "handleEvent",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 86,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:InsertFile",
+      "name": "InsertFile",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 181,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite.go:FileExists",
+      "name": "FileExists",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite.go",
+        "line": 127,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite_test.go:TestInsertAndGetFile",
+      "name": "TestInsertAndGetFile",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite_test.go",
+        "line": 47,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\file.go:ListFiles",
+      "name": "ListFiles",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\file.go",
+        "line": 142,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:ListFiles",
+      "name": "ListFiles",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 250,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\response.go:RespondServerError",
+      "name": "RespondServerError",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\response.go",
+        "line": 54,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\ratelimit.go:init",
+      "name": "init",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\ratelimit.go",
+        "line": 25,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:syncFile",
+      "name": "syncFile",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 161,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\upload.go:detectMimeTypeFromReader",
+      "name": "detectMimeTypeFromReader",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\upload.go",
+        "line": 234,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:InsertSession",
+      "name": "InsertSession",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 536,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\file.go:NewFileHandler",
+      "name": "NewFileHandler",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\file.go",
+        "line": 27,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\session.go:CombinedAuthMiddleware",
+      "name": "CombinedAuthMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\session.go",
+        "line": 100,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\upload.go:processSingleFile",
+      "name": "processSingleFile",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\upload.go",
+        "line": 343,
+        "column": 25
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\cors.go:CORSMiddleware",
+      "name": "CORSMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\cors.go",
+        "line": 10,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\logger.go:Sync",
+      "name": "Sync",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\logger.go",
+        "line": 78,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\response.go:RespondNotFound",
+      "name": "RespondNotFound",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\response.go",
+        "line": 46,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetFoldersByParent",
+      "name": "GetFoldersByParent",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 426,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:ValidateToken",
+      "name": "ValidateToken",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 383,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:ListAllFolders",
+      "name": "ListAllFolders",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 451,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite_test.go:setupTestDB",
+      "name": "setupTestDB",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite_test.go",
+        "line": 12,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:UpdateToken",
+      "name": "UpdateToken",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 682,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite_test.go:TestDeleteFile",
+      "name": "TestDeleteFile",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite_test.go",
+        "line": 130,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:DeleteToken",
+      "name": "DeleteToken",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 691,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\scanner_test.go:TestGenerateUUIDFromPath",
+      "name": "TestGenerateUUIDFromPath",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\scanner_test.go",
+        "line": 67,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\config\\config.go:getDir",
+      "name": "getDir",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\config\\config.go",
+        "line": 180,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\upload.go:UploadMultipleFiles",
+      "name": "UploadMultipleFiles",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\upload.go",
+        "line": 308,
+        "column": 25
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\auth.go:NewCompositeTokenValidator",
+      "name": "NewCompositeTokenValidator",
       "kind": "function",
       "language": "go",
       "location": {
         "file": "internal\\middleware\\auth.go",
-        "line": 96,
+        "line": 129,
         "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:Start",
+      "name": "Start",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 44,
+        "column": 24
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\config\\config.go:Validate",
+      "name": "Validate",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\config\\config.go",
+        "line": 135,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\folder.go:ListFolders",
+      "name": "ListFolders",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\folder.go",
+        "line": 120,
+        "column": 25
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\response.go:RespondBadRequest",
+      "name": "RespondBadRequest",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\response.go",
+        "line": 38,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\ratelimit.go:RateLimitMiddleware",
+      "name": "RateLimitMiddleware",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\ratelimit.go",
+        "line": 72,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\service\\watcher.go:watchLoop",
+      "name": "watchLoop",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\service\\watcher.go",
+        "line": 65,
+        "column": 24
       },
       "visibility": "public"
     },
@@ -1682,38 +1590,218 @@
       "visibility": "public"
     },
     {
-      "id": "go:internal\\service\\scanner_test.go:TestDetectMimeType",
-      "name": "TestDetectMimeType",
+      "id": "go:internal\\handler\\file.go:GetFileInfo",
+      "name": "GetFileInfo",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\file.go",
+        "line": 97,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\auth.go:GetCurrentUser",
+      "name": "GetCurrentUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\auth.go",
+        "line": 132,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\database\\sqlite.go:createTables",
+      "name": "createTables",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\service\\scanner_test.go",
-        "line": 9,
+        "file": "internal\\database\\sqlite.go",
+        "line": 58,
         "column": 6
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\repository\\sqlite.go:GetFolderByID",
-      "name": "GetFolderByID",
+      "id": "go:internal\\database\\sqlite.go:GetFileByUUID",
+      "name": "GetFileByUUID",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\database\\sqlite.go",
+        "line": 100,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:ListFilesByFolder",
+      "name": "ListFilesByFolder",
       "kind": "method",
       "language": "go",
       "location": {
         "file": "internal\\repository\\sqlite.go",
-        "line": 331,
+        "line": 324,
         "column": 28
       },
       "visibility": "public"
     },
     {
-      "id": "go:internal\\database\\sqlite_test.go:TestDeleteFile",
-      "name": "TestDeleteFile",
+      "id": "go:internal\\middleware\\auth.go:ValidateToken",
+      "name": "ValidateToken",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\auth.go",
+        "line": 136,
+        "column": 35
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetUserByID",
+      "name": "GetUserByID",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 492,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\folder.go:CreateFolder",
+      "name": "CreateFolder",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\folder.go",
+        "line": 43,
+        "column": 25
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:generateRandomPassword",
+      "name": "generateRandomPassword",
       "kind": "function",
       "language": "go",
       "location": {
-        "file": "internal\\database\\sqlite_test.go",
-        "line": 130,
+        "file": "internal\\repository\\sqlite.go",
+        "line": 18,
         "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\auth.go:Login",
+      "name": "Login",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\auth.go",
+        "line": 38,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\user.go:DeleteUser",
+      "name": "DeleteUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\user.go",
+        "line": 248,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\model\\response.go:NewAppError",
+      "name": "NewAppError",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\model\\response.go",
+        "line": 23,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\user.go:UpdateUser",
+      "name": "UpdateUser",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\user.go",
+        "line": 172,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\auth.go:NewConfigTokenValidator",
+      "name": "NewConfigTokenValidator",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\auth.go",
+        "line": 96,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\middleware\\validation.go:ValidateDirParam",
+      "name": "ValidateDirParam",
+      "kind": "function",
+      "language": "go",
+      "location": {
+        "file": "internal\\middleware\\validation.go",
+        "line": 31,
+        "column": 6
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetTokenByID",
+      "name": "GetTokenByID",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 647,
+        "column": 28
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\handler\\file.go:ServeFile",
+      "name": "ServeFile",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\handler\\file.go",
+        "line": 41,
+        "column": 23
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "go:internal\\repository\\sqlite.go:GetUserByUsername",
+      "name": "GetUserByUsername",
+      "kind": "method",
+      "language": "go",
+      "location": {
+        "file": "internal\\repository\\sqlite.go",
+        "line": 476,
+        "column": 28
       },
       "visibility": "public"
     }
@@ -1736,7 +1824,7 @@
     },
     {
       "from": "go:internal\\database\\sqlite.go:InitDB",
-      "to": "go:internal\\repository\\sqlite.go:createTables",
+      "to": "go:internal\\database\\sqlite.go:createTables",
       "kind": "calls"
     },
     {

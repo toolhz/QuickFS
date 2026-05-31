@@ -124,6 +124,7 @@ func main() {
 			adminHandler := handler.NewAdminHandler(repo, config.AppCfg.Share.Dir)
 			sessionProtected.POST("/admin/scan", adminHandler.ScanFiles)
 			sessionProtected.GET("/admin/stats", adminHandler.GetStats)
+			sessionProtected.GET("/admin/recent", adminHandler.GetRecentFiles)
 
 			// 用户管理
 			userHandler := handler.NewUserHandler(repo)

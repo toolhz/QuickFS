@@ -268,6 +268,34 @@ func (r *SQLiteRepository) ListFiles(limit, offset int) ([]model.FileRecord, err
 	return files, nil
 }
 
+// RecentFileInfo 最近文件信息（包含文件系统的修改时间）
+type RecentFileInfo struct {
+	model.FileRecord
+	ModifiedAt time.Time // 文件系统的最后修改时间
+}
+
+// GetRecentFiles 获取最近修改的文件
+func (r *SQLiteRepository) GetRecentFiles(limit int) ([]RecentFileInfo, error) {
+	rows, err := r.db.Query(
+		"SELECT id, file_uuid, relative_path, mime_type, code, original_name, size, folder_id, created_at FROM files ORDER BY created_at DESC LIMIT ?",
+		limit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var files []RecentFileInfo
+	for rows.Next() {
+		var file model.FileRecord
+		if err := rows.Scan(&file.ID, &file.FileUUID, &file.RelativePath, &file.MimeType, &file.Code, &file.OriginalName, &file.Size, &file.FolderID, &file.CreatedAt); err != nil {
+			return nil, err
+		}
+		files = append(files, RecentFileInfo{FileRecord: file})
+	}
+	return files, nil
+}
+
 // ListFilesWithSearch 搜索文件并分页
 func (r *SQLiteRepository) ListFilesWithSearch(search string, limit, offset int) ([]model.FileRecord, int64, error) {
 	var query string
@@ -566,6 +594,12 @@ func (r *SQLiteRepository) DeleteSession(id string) error {
 // DeleteExpiredSessions 删除过期会话
 func (r *SQLiteRepository) DeleteExpiredSessions() error {
 	_, err := r.db.Exec("DELETE FROM sessions WHERE expires_at < ?", time.Now())
+	return err
+}
+
+// UpdateSessionExpiry 更新会话过期时间
+func (r *SQLiteRepository) UpdateSessionExpiry(sessionID string, expiresAt time.Time) error {
+	_, err := r.db.Exec("UPDATE sessions SET expires_at = ? WHERE id = ?", expiresAt, sessionID)
 	return err
 }
 

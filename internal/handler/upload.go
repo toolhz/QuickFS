@@ -160,8 +160,8 @@ func (h *UploadHandler) UploadFile(c *gin.Context) {
 		return
 	}
 
-	// 生成访问链接
-	accessURL := fmt.Sprintf("%s/f/%s", config.GetBaseURL(), fileUUID)
+	// 生成访问链接（包含扩展名）
+	accessURL := fmt.Sprintf("%s/f/%s%s", config.GetBaseURL(), fileUUID, ext)
 
 	middleware.Logger.Info("file uploaded",
 		zap.String("uuid", fileUUID),
@@ -210,7 +210,7 @@ func (h *UploadHandler) QueryByCode(c *gin.Context) {
 	// 构建响应
 	var fileInfos []model.FileInfo
 	for _, f := range files {
-		accessURL := fmt.Sprintf("%s/f/%s", config.GetBaseURL(), f.FileUUID)
+		accessURL := fmt.Sprintf("%s/f/%s%s", config.GetBaseURL(), f.FileUUID, filepath.Ext(f.OriginalName))
 		fileInfos = append(fileInfos, model.FileInfo{
 			UUID:         f.FileUUID,
 			Name:         filepath.Base(f.RelativePath),
@@ -391,7 +391,7 @@ func (h *UploadHandler) processSingleFile(header *multipart.FileHeader, code str
 		return model.UploadResponse{}, err
 	}
 
-	accessURL := fmt.Sprintf("%s/f/%s", config.GetBaseURL(), fileUUID)
+	accessURL := fmt.Sprintf("%s/f/%s%s", config.GetBaseURL(), fileUUID, ext)
 
 	return model.UploadResponse{
 		UUID:         fileUUID,

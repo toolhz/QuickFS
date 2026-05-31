@@ -1,6 +1,8 @@
 package repository
 
 import (
+	"time"
+
 	"quickfs/internal/model"
 )
 
@@ -16,6 +18,7 @@ type FileRepository interface {
 	ListFiles(limit, offset int) ([]model.FileRecord, error)
 	ListFilesWithSearch(search string, limit, offset int) ([]model.FileRecord, int64, error)
 	ListFilesByFolder(folderID int64, limit, offset int, search string) ([]model.FileRecord, int64, error)
+	GetRecentFiles(limit int) ([]RecentFileInfo, error)
 }
 
 // FolderRepository 文件夹仓储接口
@@ -56,6 +59,7 @@ type SessionRepository interface {
 	GetSessionByID(sessionID string) (*model.Session, error)
 	DeleteSession(sessionID string) error
 	DeleteExpiredSessions() error
+	UpdateSessionExpiry(sessionID string, expiresAt time.Time) error
 }
 
 // Repository 统一仓储接口

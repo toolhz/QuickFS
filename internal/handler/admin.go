@@ -1,11 +1,15 @@
 package handler
 
 import (
+	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
+	"quickfs/internal/config"
 	"quickfs/internal/middleware"
 	"quickfs/internal/repository"
 	"quickfs/internal/service"
@@ -92,4 +96,57 @@ func (h *AdminHandler) GetStats(c *gin.Context) {
 		"total_folders": len(folders),
 		"total_size":    totalSize,
 	})
+}
+
+// GetRecentFiles 获取最近修改的文件
+// @Summary 获取最近修改的文件
+// @Description 获取最近修改的文件列表
+// @Tags admin
+// @Produce json
+// @Param Authorization header string true "Bearer Token"
+// @Param limit query int false "数量限制" default(5)
+// @Success 200 {object} model.StandardResponse{data=[]map[string]interface{}}
+// @Failure 401 {object} model.StandardResponse{error=model.ErrorDetail}
+// @Router /api/v1/admin/recent [get]
+func (h *AdminHandler) GetRecentFiles(c *gin.Context) {
+	limit := 5
+	if l := c.Query("limit"); l != "" {
+		fmt.Sscanf(l, "%d", &limit)
+		if limit < 1 || limit > 20 {
+			limit = 5
+		}
+	}
+
+	records, err := h.repo.GetRecentFiles(limit)
+	if err != nil {
+		middleware.Logger.Error("failed to get recent files", zap.Error(err))
+		RespondServerError(c, "获取最近文件失败")
+		return
+	}
+
+	var recentFiles []gin.H
+	for _, record := range records {
+		fullPath := filepath.Join(h.shareDir, record.RelativePath)
+		modifiedAt := record.CreatedAt // 默认使用创建时间
+		
+		// 获取文件的实际修改时间
+		if info, err := os.Stat(fullPath); err == nil {
+			modifiedAt = info.ModTime()
+		}
+
+		accessURL := fmt.Sprintf("%s/f/%s%s", config.GetBaseURL(), record.FileUUID, filepath.Ext(record.OriginalName))
+
+		recentFiles = append(recentFiles, gin.H{
+			"uuid":          record.FileUUID,
+			"original_name": record.OriginalName,
+			"name":          filepath.Base(record.RelativePath),
+			"size":          record.Size,
+			"code":          record.Code,
+			"mime_type":     record.MimeType,
+			"modified_at":   modifiedAt,
+			"access_url":    accessURL,
+		})
+	}
+
+	RespondSuccess(c, http.StatusOK, recentFiles)
 }

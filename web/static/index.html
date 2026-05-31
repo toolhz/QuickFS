@@ -12,7 +12,8 @@
             --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
         body {
-            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
             background-color: #f8f9fa;
         }
         .login-page {
@@ -78,7 +79,24 @@
         }
         .main-content {
             margin-left: var(--sidebar-width);
-            padding: 30px;
+            padding: 12px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+        .page-content {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .page-content > .card {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
         }
         .card {
             border: none;
@@ -88,26 +106,122 @@
         .item-card {
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
-            height: 180px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            padding: 1rem;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
         }
         .item-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: 0 4px 20px rgba(0,0,0,0.12);
         }
         .item-icon {
-            font-size: 2rem;
+            font-size: 1.75rem;
         }
         .item-card h6 {
-            font-size: 0.875rem;
-            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            margin-bottom: 0.15rem;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .item-card p {
+            font-size: 0.7rem;
+            margin-bottom: 0.15rem;
+        }
+        .item-card .d-flex {
+            margin-top: 0.15rem;
+        }
+        .item-card .btn-sm {
+            padding: 0.15rem 0.4rem;
+            font-size: 0.7rem;
+        }
+        .files-pagination {
+            flex-shrink: 0;
+            margin-top: auto;
+            padding: 4px 0;
+        }
+        .files-pagination .pagination {
+            margin-bottom: 0;
+        }
+        .file-list-item {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.15s;
+            gap: 1rem;
+        }
+        .file-list-item:hover {
+            background: #f8f9fa;
+        }
+        .file-list-item .file-icon {
+            font-size: 1.25rem;
+            width: 2rem;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .file-list-item .file-name {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.875rem;
+        }
+        .file-list-item .file-size {
+            width: 5rem;
+            text-align: right;
+            font-size: 0.8rem;
+            color: #6c757d;
+            flex-shrink: 0;
+        }
+        .file-list-item .file-actions {
+            width: 7rem;
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .file-list-item .file-actions .btn-sm {
+            padding: 0.15rem 0.4rem;
+            font-size: 0.7rem;
+        }
+        .breadcrumb-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            background: #f8f9fa;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+        }
+        .breadcrumb-nav .crumb {
+            color: #6c757d;
+            cursor: pointer;
+            transition: color 0.15s;
+        }
+        .breadcrumb-nav .crumb:hover {
+            color: #667eea;
+        }
+        .breadcrumb-nav .crumb.active {
+            color: #333;
+            font-weight: 500;
+            cursor: default;
+        }
+        .breadcrumb-nav .crumb-sep {
+            color: #adb5bd;
             font-size: 0.75rem;
-            margin-bottom: 0.5rem;
+        }
+        .view-toggle .btn {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.85rem;
+        }
+        .view-toggle .btn.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: #fff;
         }
         .folder-item {
             cursor: pointer;
@@ -131,6 +245,37 @@
         .upload-zone.dragover {
             border-color: #667eea;
             background: rgba(102, 126, 234, 0.05);
+        }
+        .upload-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            z-index: 1050;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        .upload-sidebar.show {
+            right: 0;
+        }
+        .upload-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 1049;
+            display: none;
+        }
+        .upload-overlay.show {
+            display: block;
         }
         .toast-container {
             position: fixed;
@@ -247,9 +392,6 @@
                 <a class="nav-link" href="#" data-page="files">
                     <i class="bi bi-files me-2"></i>文件管理
                 </a>
-                <a class="nav-link" href="#" data-page="upload">
-                    <i class="bi bi-cloud-upload me-2"></i>上传文件
-                </a>
                 <a class="nav-link" href="#" data-page="users">
                     <i class="bi bi-people me-2"></i>用户管理
                 </a>
@@ -316,66 +458,73 @@
 
             <!-- Files Page -->
             <div id="page-files" class="page-content" style="display:none;">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div id="filesHeader" class="d-flex justify-content-between align-items-center mb-2">
                     <div class="d-flex align-items-center gap-2">
-                        <button class="btn btn-outline-secondary" onclick="goBackFolder()" id="btnBackFolder" style="display:none;">
+                        <button class="btn btn-outline-secondary btn-sm" onclick="goBackFolder()" id="btnBackFolder" style="display:none;">
                             <i class="bi bi-arrow-left"></i>
                         </button>
-                        <h4 id="currentPath">文件管理</h4>
+                        <h4 class="mb-0" id="currentPath">文件管理</h4>
+                        <div class="breadcrumb-nav" id="breadcrumbNav" style="display:none;">
+                        </div>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-primary" onclick="showCreateFolderModal()">
+                    <div class="d-flex gap-2 align-items-center">
+                        <div class="view-toggle btn-group">
+                            <button class="btn btn-outline-secondary active" id="btnGridView" onclick="switchView('grid')" title="网格视图">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary" id="btnListView" onclick="switchView('list')" title="列表视图">
+                                <i class="bi bi-list-ul"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="showCreateFolderModal()">
                             <i class="bi bi-folder-plus me-1"></i>新建文件夹
                         </button>
-                        <input type="text" class="form-control d-inline-block w-auto" id="searchFiles" placeholder="搜索文件..." onkeyup="handleSearchFiles()">
+                        <button class="btn btn-success btn-sm" onclick="toggleUploadSidebar()">
+                            <i class="bi bi-cloud-upload me-1"></i>上传文件
+                        </button>
+                        <input type="text" class="form-control form-control-sm d-inline-block w-auto" id="searchFiles" placeholder="搜索文件..." onkeyup="handleSearchFiles()">
+                    </div>
+                </div>
+
+                <div id="filesCard" class="card p-2" style="flex:1; overflow:hidden; min-height:0;">
+                    <div id="filesList" class="row g-2" style="overflow:hidden;">
                     </div>
                 </div>
                 
-                <!-- 当前路径的内容 -->
-                <div class="card p-4">
-                    <div id="filesList" class="row g-3">
-                        <!-- 动态加载 -->
-                    </div>
-                </div>
-                
-                <!-- 分页控件 -->
-                <nav aria-label="文件分页" class="mt-4">
+                <div class="files-pagination">
                     <ul class="pagination justify-content-center" id="pagination">
-                        <!-- 动态生成 -->
                     </ul>
-                </nav>
+                </div>
             </div>
 
-            <!-- Upload Page -->
-            <div id="page-upload" class="page-content" style="display:none;">
-                <h4 class="mb-4">上传文件</h4>
-                <div class="card p-4 mb-4">
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">编码（可选）</label>
-                            <input type="text" class="form-control" id="uploadCode" placeholder="输入编码用于关联分类，不填则使用默认分类">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">文件夹（可选）</label>
-                            <select class="form-select" id="uploadFolder">
-                                <option value="">根目录</option>
-                            </select>
-                        </div>
+            <!-- 上传侧边栏 -->
+            <div class="upload-overlay" id="uploadOverlay" onclick="hideUploadSidebar()"></div>
+            <div class="upload-sidebar" id="uploadSidebar">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0">上传文件</h5>
+                    <button type="button" class="btn-close" onclick="hideUploadSidebar()"></button>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">编码（可选）</label>
+                    <input type="text" class="form-control" id="uploadCode" placeholder="输入编码用于关联分类">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">文件夹（可选）</label>
+                    <select class="form-select" id="uploadFolder">
+                        <option value="">根目录</option>
+                    </select>
+                </div>
+                <div class="upload-zone" id="uploadZone">
+                    <i class="bi bi-cloud-arrow-up display-4 text-muted"></i>
+                    <p class="mt-3 mb-0">拖拽文件到此处或点击上传</p>
+                    <input type="file" id="fileInput" multiple style="display:none">
+                </div>
+                <div id="uploadProgress" class="mt-4" style="display:none;">
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
                     </div>
                 </div>
-                <div class="card p-4">
-                    <div class="upload-zone" id="uploadZone">
-                        <i class="bi bi-cloud-arrow-up display-4 text-muted"></i>
-                        <p class="mt-3 mb-0">拖拽文件到此处或点击上传</p>
-                        <input type="file" id="fileInput" multiple style="display:none">
-                    </div>
-                    <div id="uploadProgress" class="mt-4" style="display:none;">
-                        <div class="progress">
-                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <div id="uploadResults" class="mt-4"></div>
-                </div>
+                <div id="uploadResults" class="mt-4"></div>
             </div>
 
             <!-- Settings Page -->
@@ -483,22 +632,28 @@
         let currentPage = 'dashboard';
 
         // API helper
+        let isLoggingOut = false;
         async function api(url, options = {}) {
-            const defaultOptions = {
-                headers: {
-                    'Authorization': `Bearer ${authToken}`,
-                    ...options.headers
-                }
+            const headers = {
+                'Authorization': `Bearer ${authToken}`,
+                ...options.headers
             };
             
             try {
-                const response = await fetch(url, { ...defaultOptions, ...options });
+                const response = await fetch(url, { ...options, headers });
                 const data = await response.json();
                 
                 if (!response.ok) {
                     if (response.status === 401) {
-                        logout();
-                        return null; // 静默处理，不显示通知
+                        if (!isLoggingOut) {
+                            isLoggingOut = true;
+                            authToken = null;
+                            currentUser = null;
+                            localStorage.removeItem('quickfs_token');
+                            showLoginPage();
+                            showToast('会话已过期，请重新登录', 'error');
+                        }
+                        return null;
                     }
                     throw new Error(data.error?.message || '请求失败');
                 }
@@ -577,13 +732,25 @@
 
         // Logout
         async function logout() {
-            try {
-                await api('/api/v1/auth/logout', { method: 'POST' });
-            } catch (e) {}
+            if (isLoggingOut) return;
+            isLoggingOut = true;
             
             authToken = null;
             currentUser = null;
             localStorage.removeItem('quickfs_token');
+            
+            try {
+                await fetch('/api/v1/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('quickfs_token') || ''}`
+                    }
+                });
+            } catch (e) {
+                // 忽略错误
+            }
+            
+            isLoggingOut = false;
             showLoginPage();
         }
 
@@ -664,10 +831,10 @@
                     document.getElementById('stats-size').textContent = formatSize(data.data.total_size || 0);
                 }
                 
-                // Load recent files
-                const filesData = await api('/api/v1/files?limit=10');
-                if (filesData.success) {
-                    renderRecentFiles(filesData.data);
+                // Load recent files (使用专门的API获取最近修改的文件)
+                const recentData = await api('/api/v1/admin/recent?limit=5');
+                if (recentData && recentData.data) {
+                    renderRecentFiles(recentData.data);
                 }
             } catch (error) {
                 console.error('Failed to load dashboard:', error);
@@ -700,10 +867,10 @@
             const tbody = document.querySelector('#recentFiles tbody');
             tbody.innerHTML = files.map(file => `
                 <tr>
-                    <td>${file.original_name || file.name}</td>
+                    <td class="text-truncate" style="max-width: 200px;" title="${file.original_name || file.name}">${file.original_name || file.name}</td>
                     <td><span class="badge bg-secondary">${file.code || '-'}</span></td>
                     <td>${formatSize(file.size)}</td>
-                    <td>${new Date().toLocaleDateString()}</td>
+                    <td>${file.modified_at ? new Date(file.modified_at).toLocaleDateString() : '-'}</td>
                     <td>
                         <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary">
                             <i class="bi bi-link-45deg"></i>
@@ -727,6 +894,7 @@
             try {
                 const data = await api('/api/v1/folders');
                 if (data.data) {
+                    allFolders = data.data; // 保存所有文件夹信息
                     renderFolderTree(data.data);
                     updateFolderSelect(data.data);
                 }
@@ -742,19 +910,140 @@
                 folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
         }
 
+        function updateUploadFolderSelect() {
+            const select = document.getElementById('uploadFolder');
+            if (allFolders.length > 0) {
+                updateFolderSelect(allFolders);
+            }
+            if (currentFolderId !== null && currentFolderId !== '') {
+                select.value = currentFolderId;
+            }
+        }
+
         // File management global variables
         let currentFolderId = null;
         let currentPageNum = 1;
         let totalPages = 1;
         let searchQuery = '';
+        let folderPath = [];
+        let allFolders = [];
+        let currentView = 'grid';
 
-        // Load files with pagination and folder filter
+        const GRID_COLS = 4;
+        const GRID_ROWS = 3;
+        const LIST_ROW_HEIGHT = 40;
+        const HEADER_HEIGHT = 48;
+        const PAGINATION_HEIGHT = 36;
+        const CARD_PADDING = 16;
+        const MAIN_PADDING = 24;
+
+        function calcAvailableHeight() {
+            const vh = window.innerHeight;
+            return vh - MAIN_PADDING - HEADER_HEIGHT - CARD_PADDING - PAGINATION_HEIGHT;
+        }
+
+        function calcFilesCardHeight() {
+            const filesCard = document.getElementById('filesCard');
+            if (filesCard) {
+                const rect = filesCard.getBoundingClientRect();
+                const style = getComputedStyle(filesCard);
+                const paddingTop = parseFloat(style.paddingTop) || 0;
+                const paddingBottom = parseFloat(style.paddingBottom) || 0;
+                return rect.height - paddingTop - paddingBottom;
+            }
+            return 400;
+        }
+
+        function measureListRowHeight() {
+            const container = document.getElementById('filesList');
+            const firstItem = container.querySelector('.file-list-item');
+            if (firstItem) {
+                return firstItem.getBoundingClientRect().height;
+            }
+            const testItem = document.createElement('div');
+            testItem.className = 'file-list-item';
+            testItem.style.visibility = 'hidden';
+            testItem.innerHTML = '<div class="file-icon"><i class="bi bi-file-earmark"></i></div><div class="file-name">test</div><div class="file-size">0 B</div><div class="file-actions"></div>';
+            container.appendChild(testItem);
+            const height = testItem.getBoundingClientRect().height;
+            container.removeChild(testItem);
+            return height || 40;
+        }
+
+        function getGridPageSize() {
+            return GRID_COLS * GRID_ROWS;
+        }
+
+        function getListPageSize() {
+            const container = document.getElementById('filesList');
+            if (!container) return 12;
+            const testItem = document.createElement('div');
+            testItem.className = 'file-list-item';
+            testItem.style.visibility = 'hidden';
+            testItem.style.position = 'absolute';
+            testItem.innerHTML = '<div class="file-icon"><i class="bi bi-file-earmark"></i></div><div class="file-name">test_filename_example.doc</div><div class="file-size">1.2 MB</div><div class="file-actions"><button class="btn btn-sm btn-outline-success"><i class="bi bi-clipboard"></i></button></div>';
+            container.appendChild(testItem);
+            const rowHeight = testItem.getBoundingClientRect().height || 45;
+            container.removeChild(testItem);
+            const available = window.innerHeight - 24 - 48 - 40 - 30;
+            const rows = Math.floor(available / rowHeight);
+            return Math.max(rows, 10);
+        }
+
+        function getPageSize() {
+            return currentView === 'grid' ? getGridPageSize() : getListPageSize();
+        }
+
+        function applyGridCardStyles() {
+            const available = calcAvailableHeight();
+            const gapSize = 8;
+            const cardHeight = Math.floor((available - (GRID_ROWS - 1) * gapSize) / GRID_ROWS);
+            const clampedHeight = Math.max(cardHeight, 80);
+            const scale = Math.min(Math.max(clampedHeight / 160, 0.5), 1.2);
+            const iconSize = Math.round(1.75 * scale * 16) / 16;
+            const titleSize = Math.round(0.8 * scale * 16) / 16;
+            const textSize = Math.round(0.7 * scale * 16) / 16;
+            const btnSize = Math.round(0.7 * scale * 16) / 16;
+            const padding = Math.round(scale * 12) / 16;
+
+            document.querySelectorAll('.item-card').forEach(card => {
+                card.style.height = clampedHeight + 'px';
+                card.style.padding = padding + 'rem 0.5rem';
+            });
+            document.querySelectorAll('.item-card .item-icon').forEach(icon => {
+                icon.style.fontSize = iconSize + 'rem';
+            });
+            document.querySelectorAll('.item-card h6').forEach(h => {
+                h.style.fontSize = titleSize + 'rem';
+            });
+            document.querySelectorAll('.item-card p').forEach(p => {
+                p.style.fontSize = textSize + 'rem';
+            });
+            document.querySelectorAll('.item-card .btn-sm').forEach(b => {
+                b.style.fontSize = btnSize + 'rem';
+            });
+        }
+
         async function loadFiles(page = 1, folderId = null) {
             currentPageNum = page;
             currentFolderId = folderId;
             
+            const container = document.getElementById('filesList');
+            if (currentView === 'list') {
+                container.className = '';
+                container.style.overflow = 'hidden';
+            } else {
+                container.className = 'row g-2';
+                container.style.overflow = 'hidden';
+            }
+            
             try {
-                let url = `/api/v1/files?page=${page}&limit=12`;
+                const pageSize = getPageSize();
+                const isRoot = (folderId === null || folderId === '');
+                const folderCount = isRoot ? allFolders.length : 0;
+                const fileLimit = isRoot ? Math.max(pageSize - folderCount, 1) : pageSize;
+                
+                let url = `/api/v1/files?page=${page}&limit=${fileLimit}`;
                 if (folderId !== null && folderId !== '') {
                     url += `&folder_id=${folderId}`;
                 }
@@ -764,10 +1053,25 @@
                 
                 const data = await api(url);
                 if (data && data.data) {
-                    renderFiles(data.data.files || data.data, data.data.folders || []);
+                    const folders = (page === 1 && isRoot && !searchQuery) ? (data.data.folders || []) : [];
+                    renderFiles(data.data.files || data.data, folders);
                     if (data.data.total !== undefined) {
-                        renderPagination(data.data.total, data.data.page, data.data.limit);
+                        const calculatedTotalPages = folderCount > 0
+                            ? 1 + Math.ceil(Math.max(data.data.total - fileLimit, 0) / fileLimit)
+                            : Math.ceil(data.data.total / pageSize);
+                        renderPagination(calculatedTotalPages, page);
                     }
+                    
+                    if (folderId !== null && folderId !== '') {
+                        const folderInfo = allFolders.find(f => f.id == folderId);
+                        if (folderInfo) {
+                            if (!folderPath.find(p => p.id == folderId)) {
+                                folderPath.push({ id: folderId, name: folderInfo.name });
+                            }
+                        }
+                    }
+                    
+                    updateBreadcrumb();
                     updateCurrentPath();
                 }
             } catch (error) {
@@ -777,10 +1081,51 @@
 
         // Go back to parent folder
         function goBackFolder() {
-            if (currentFolderId !== null && currentFolderId !== '') {
-                currentFolderId = null;
-                loadFiles(1, null);
+            if (folderPath.length > 0) {
+                folderPath.pop();
+                const parentFolder = folderPath.length > 0 ? folderPath[folderPath.length - 1] : null;
+                currentFolderId = parentFolder ? parentFolder.id : null;
+                loadFiles(1, currentFolderId);
             }
+        }
+
+        // Navigate to root
+        function navigateToRoot() {
+            folderPath = [];
+            currentFolderId = null;
+            loadFiles(1, null);
+        }
+
+        // Navigate to specific folder in path
+        function navigateToFolder(folderId) {
+            const index = folderPath.findIndex(p => p.id == folderId);
+            if (index !== -1) {
+                folderPath = folderPath.slice(0, index + 1);
+                currentFolderId = folderId;
+                loadFiles(1, folderId);
+            }
+        }
+
+        // Update breadcrumb navigation
+        function updateBreadcrumb() {
+            const breadcrumbNav = document.getElementById('breadcrumbNav');
+            
+            if (folderPath.length === 0) {
+                breadcrumbNav.style.display = 'none';
+                return;
+            }
+            
+            breadcrumbNav.style.display = 'inline-flex';
+            let crumbs = `<span class="crumb" onclick="navigateToRoot()"><i class="bi bi-house-door"></i></span>`;
+            folderPath.forEach((folder, index) => {
+                crumbs += `<span class="crumb-sep"><i class="bi bi-chevron-right"></i></span>`;
+                if (index === folderPath.length - 1) {
+                    crumbs += `<span class="crumb active">${folder.name}</span>`;
+                } else {
+                    crumbs += `<span class="crumb" onclick="navigateToFolder(${folder.id})">${folder.name}</span>`;
+                }
+            });
+            breadcrumbNav.innerHTML = crumbs;
         }
 
         // Update current path display
@@ -804,8 +1149,8 @@
         }
 
         // Render pagination
-        function renderPagination(total, page, limit) {
-            totalPages = Math.ceil(total / limit);
+        function renderPagination(numPages, currentPage) {
+            totalPages = numPages;
             const pagination = document.getElementById('pagination');
             
             if (totalPages <= 1) {
@@ -815,78 +1160,121 @@
             
             let html = '';
             
-            // Previous button
-            html += `<li class="page-item ${page <= 1 ? 'disabled' : ''}">
-                <a class="page-link" href="#" onclick="loadFiles(${page - 1}, '${currentFolderId || ''}')">上一页</a>
+            html += `<li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="loadFiles(${currentPage - 1}, '${currentFolderId || ''}')">上一页</a>
             </li>`;
             
-            // Page numbers
             for (let i = 1; i <= totalPages; i++) {
-                html += `<li class="page-item ${i === page ? 'active' : ''}">
+                html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
                     <a class="page-link" href="#" onclick="loadFiles(${i}, '${currentFolderId || ''}')">${i}</a>
                 </li>`;
             }
             
-            // Next button
-            html += `<li class="page-item ${page >= totalPages ? 'disabled' : ''}">
-                <a class="page-link" href="#" onclick="loadFiles(${page + 1}, '${currentFolderId || ''}')">下一页</a>
+            html += `<li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="loadFiles(${currentPage + 1}, '${currentFolderId || ''}')">下一页</a>
             </li>`;
             
             pagination.innerHTML = html;
         }
 
         // Render files and folders
+        // Switch view mode
+        function switchView(view) {
+            currentView = view;
+            document.getElementById('btnGridView').classList.toggle('active', view === 'grid');
+            document.getElementById('btnListView').classList.toggle('active', view === 'list');
+            loadFiles(1, currentFolderId);
+        }
+
         function renderFiles(files, folders = []) {
+            window._lastFiles = files;
+            window._lastFolders = folders;
             const container = document.getElementById('filesList');
             
             let html = '';
             
-            // 只有在根目录时才显示文件夹
-            if (currentFolderId === null || currentFolderId === '') {
-                // Create folder items
-                const folderItems = folders.map(folder => `
-                    <div class="col-md-3">
-                        <div class="card item-card p-3 cursor-pointer" onclick="openFolder(${folder.id})">
-                            <div class="text-center mb-3">
-                                <i class="bi bi-folder-fill text-primary item-icon"></i>
+            if (currentView === 'grid') {
+                container.className = 'row g-2';
+                container.style.overflow = 'hidden';
+                
+                if (folders.length > 0) {
+                    html += folders.map(folder => `
+                        <div class="col-md-3">
+                            <div class="card item-card cursor-pointer" onclick="openFolder(${folder.id})">
+                                <div class="mb-1">
+                                    <i class="bi bi-folder-fill text-primary item-icon"></i>
+                                </div>
+                                <h6 title="${folder.name}">${folder.name}</h6>
+                                <p class="text-muted mb-0">文件夹</p>
                             </div>
-                            <h6 class="text-truncate text-center" title="${folder.name}">${folder.name}</h6>
-                            <p class="text-muted small text-center mb-2">点击打开</p>
                         </div>
-                    </div>
-                `).join('');
-                html += folderItems;
-            }
-            
-            // Create file items - 无论是否在根目录都显示文件
-            let fileItems = '';
-            if (Array.isArray(files) && files.length > 0) {
-                fileItems = files.map(file => `
-                    <div class="col-md-3">
-                        <div class="card item-card p-3">
-                            <div class="text-center mb-3">
-                                <i class="bi bi-file-earmark item-icon ${getFileIconClass(file.mime_type)}"></i>
+                    `).join('');
+                }
+                
+                if (Array.isArray(files) && files.length > 0) {
+                    html += files.map(file => `
+                        <div class="col-md-3">
+                            <div class="card item-card">
+                                <div class="mb-1">
+                                    <i class="bi bi-file-earmark item-icon ${getFileIconClass(file.mime_type)}"></i>
+                                </div>
+                                <h6 title="${file.original_name || file.name}">${file.original_name || file.name}</h6>
+                                <p class="text-muted mb-0">${formatSize(file.size)}</p>
+                                <div class="d-flex justify-content-center gap-1">
+                                    <button class="btn btn-sm btn-outline-success" onclick="copyFileLink('${file.uuid}', '${getFileExtension(file.original_name || file.name)}')" title="复制链接">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                    <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary" title="查看">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteFile('${file.uuid}')" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <h6 class="text-truncate text-center" title="${file.original_name || file.name}">${file.original_name || file.name}</h6>
-                            <p class="text-muted small text-center mb-2">${formatSize(file.size)}</p>
-                            <div class="d-flex justify-content-center gap-2">
-                                <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        </div>
+                    `).join('');
+                }
+            } else {
+                container.className = '';
+                container.style.overflow = 'hidden';
+                
+                if (folders.length > 0) {
+                    html += folders.map(folder => `
+                        <div class="file-list-item cursor-pointer" onclick="openFolder(${folder.id})">
+                            <div class="file-icon"><i class="bi bi-folder-fill text-primary"></i></div>
+                            <div class="file-name">${folder.name}</div>
+                            <div class="file-size">-</div>
+                            <div class="file-actions text-muted">文件夹</div>
+                        </div>
+                    `).join('');
+                }
+                
+                if (Array.isArray(files) && files.length > 0) {
+                    html += files.map(file => `
+                        <div class="file-list-item">
+                            <div class="file-icon"><i class="bi bi-file-earmark ${getFileIconClass(file.mime_type)}"></i></div>
+                            <div class="file-name" title="${file.original_name || file.name}">${file.original_name || file.name}</div>
+                            <div class="file-size">${formatSize(file.size)}</div>
+                            <div class="file-actions">
+                                <button class="btn btn-sm btn-outline-success" onclick="copyFileLink('${file.uuid}', '${getFileExtension(file.original_name || file.name)}')" title="复制链接">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                                <a href="/f/${file.uuid}${getFileExtension(file.original_name || file.name)}" target="_blank" class="btn btn-sm btn-outline-primary" title="查看">
                                     <i class="bi bi-eye"></i>
                                 </a>
-                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFile('${file.uuid}')">
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFile('${file.uuid}')" title="删除">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </div>
                         </div>
-                    </div>
-                `).join('');
+                    `).join('');
+                }
             }
-            html += fileItems;
             
-            // Handle empty folder - 进入文件夹后如果没有文件则显示空提示
             if (html === '') {
                 html = `
-                    <div class="col-12 text-center py-10">
+                    <div class="text-center py-5">
                         <i class="bi bi-folder-open display-4 text-muted mb-3"></i>
                         <p class="text-muted">该文件夹为空</p>
                     </div>
@@ -894,6 +1282,10 @@
             }
             
             container.innerHTML = html;
+            
+            if (currentView === 'grid') {
+                applyGridCardStyles();
+            }
         }
 
         // Open folder
@@ -911,6 +1303,30 @@
             return 'other';
         }
 
+        // Copy file link to clipboard
+        async function copyFileLink(uuid, extension) {
+            const link = `${window.location.origin}/f/${uuid}${extension}`;
+            try {
+                await navigator.clipboard.writeText(link);
+                showToast('链接已复制到剪贴板', 'success');
+            } catch (error) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = link;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('链接已复制到剪贴板', 'success');
+                } catch (err) {
+                    showToast('复制失败，请手动复制链接', 'error');
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
         // Delete file
         async function deleteFile(uuid) {
             if (!confirm('确定要删除这个文件吗？')) return;
@@ -925,6 +1341,23 @@
         }
 
         // Upload functionality
+        function toggleUploadSidebar() {
+            const sidebar = document.getElementById('uploadSidebar');
+            const overlay = document.getElementById('uploadOverlay');
+            if (sidebar.classList.contains('show')) {
+                hideUploadSidebar();
+            } else {
+                updateUploadFolderSelect();
+                sidebar.classList.add('show');
+                overlay.classList.add('show');
+            }
+        }
+
+        function hideUploadSidebar() {
+            document.getElementById('uploadSidebar').classList.remove('show');
+            document.getElementById('uploadOverlay').classList.remove('show');
+        }
+
         const uploadZone = document.getElementById('uploadZone');
         const fileInput = document.getElementById('fileInput');
 
@@ -989,6 +1422,8 @@
                 progressDiv.style.display = 'none';
                 document.getElementById('uploadCode').value = '';
                 fileInput.value = '';
+                loadFiles(1, currentFolderId);
+                hideUploadSidebar();
             }, 2000);
 
             loadDashboard();
@@ -1196,6 +1631,12 @@
         }
 
         function showCreateUserModal() {
+            // 先移除已存在的模态框
+            const existingModal = document.getElementById('userModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
             const modal = `
                 <div class="modal fade" id="userModal" tabindex="-1">
                     <div class="modal-dialog">
@@ -1231,10 +1672,20 @@
                 </div>
             `;
             document.body.insertAdjacentHTML('beforeend', modal);
-            new bootstrap.Modal(document.getElementById('userModal')).show();
+            const modalEl = document.getElementById('userModal');
+            modalEl.addEventListener('hidden.bs.modal', function () {
+                modalEl.remove();
+            });
+            new bootstrap.Modal(modalEl).show();
         }
 
         function showEditUserModal(userId) {
+            // 先移除已存在的模态框
+            const existingModal = document.getElementById('userModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
             api(`/api/v1/users/${userId}`).then(data => {
                 if (data && data.data) {
                     const modal = `
@@ -1279,7 +1730,11 @@
                         </div>
                     `;
                     document.body.insertAdjacentHTML('beforeend', modal);
-                    new bootstrap.Modal(document.getElementById('userModal')).show();
+                    const modalEl = document.getElementById('userModal');
+                    modalEl.addEventListener('hidden.bs.modal', function () {
+                        modalEl.remove();
+                    });
+                    new bootstrap.Modal(modalEl).show();
                 }
             }).catch(error => {
                 showToast('获取用户信息失败: ' + error.message, 'error');
@@ -1320,7 +1775,16 @@
 
                 if (data && data.data) {
                     showToast(userId ? '用户更新成功' : '用户创建成功', 'success');
-                    document.getElementById('userModal').remove();
+                    const modalEl = document.getElementById('userModal');
+                    const bsModal = bootstrap.Modal.getInstance(modalEl);
+                    if (bsModal) {
+                        bsModal.hide();
+                    } else {
+                        modalEl.remove();
+                        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+                        document.body.classList.remove('modal-open');
+                        document.body.style.removeProperty('overflow');
+                    }
                     loadUsers();
                 }
             } catch (error) {
@@ -1357,8 +1821,17 @@
             showToast('设置已保存', 'success');
         }
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', checkAuth);
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (currentPage === 'files' && document.getElementById('page-files').style.display !== 'none') {
+                    loadFiles(1, currentFolderId);
+                }
+            }, 200);
+        });
     </script>
 </body>
 </html>
